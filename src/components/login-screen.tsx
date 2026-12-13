@@ -251,7 +251,7 @@ export function LoginScreen({ mode }: { mode: Mode }) {
       >
         <form
           noValidate
-          className="flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10"
+          className="animate-auth-mode-in flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10"
           onSubmit={handleSubmit}
         >
           {/* 브랜딩: 남는 세로 공간 한가운데 */}
@@ -262,211 +262,214 @@ export function LoginScreen({ mode }: { mode: Mode }) {
             </h1>
           </div>
 
-          {/* 폼: 로고는 로딩 화면과 같은 자리에 고정, 입력칸부터만 나타남 */}
-          <div className="animate-auth-mode-in flex flex-col gap-3">
-            <label className="sr-only" htmlFor="login-email">
-              이메일
-            </label>
-            <div className={pillClass}>
-              <Mail className="h-5 w-5 shrink-0" strokeWidth={1.8} />
-              <input
-                autoComplete="email"
-                className={pillInputClass}
-                id="login-email"
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="이메일 입력"
-                type="email"
-                value={email}
-              />
-            </div>
+          {/* 폼 + 하단 링크: 두 화면 모두 같은 최소 높이(회원가입 기준)로 잡아서
+              위쪽 로고가 로그인/회원가입에서 같은 높이에 오게 한다. */}
+          <div className="flex min-h-[340px] flex-col justify-end">
+            <div className="flex flex-col gap-3">
+              <label className="sr-only" htmlFor="login-email">
+                이메일
+              </label>
+              <div className={pillClass}>
+                <Mail className="h-5 w-5 shrink-0" strokeWidth={1.8} />
+                <input
+                  autoComplete="email"
+                  className={pillInputClass}
+                  id="login-email"
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="이메일 입력"
+                  type="email"
+                  value={email}
+                />
+              </div>
 
-            <label className="sr-only" htmlFor="login-password">
-              비밀번호
-            </label>
-            <div className={pillClass}>
-              <Lock className="h-5 w-5 shrink-0" strokeWidth={1.8} />
-              <input
-                autoComplete={mode === "login" ? "current-password" : "new-password"}
-                className={pillInputClass}
-                id="login-password"
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={
-                  mode === "login"
-                    ? "비밀번호 입력"
-                    : `비밀번호 ${MIN_PASSWORD_LENGTH}자 이상`
-                }
-                type={showPassword ? "text" : "password"}
-                value={password}
-              />
+              <label className="sr-only" htmlFor="login-password">
+                비밀번호
+              </label>
+              <div className={pillClass}>
+                <Lock className="h-5 w-5 shrink-0" strokeWidth={1.8} />
+                <input
+                  autoComplete={mode === "login" ? "current-password" : "new-password"}
+                  className={pillInputClass}
+                  id="login-password"
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={
+                    mode === "login"
+                      ? "비밀번호 입력"
+                      : `비밀번호 ${MIN_PASSWORD_LENGTH}자 이상`
+                  }
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                />
+                <button
+                  aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
+                  className={eyeButtonClass}
+                  onClick={() => setShowPassword((v) => !v)}
+                  type="button"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-5 w-5" strokeWidth={1.8} />
+                  ) : (
+                    <Eye className="h-5 w-5" strokeWidth={1.8} />
+                  )}
+                </button>
+              </div>
+
+              {isSignup && password.length > 0 ? (
+                <div className="flex gap-[5px] px-4">
+                  {[0, 1, 2, 3].map((i) => (
+                    <i
+                      key={i}
+                      className="h-[3px] flex-1 rounded-full transition-colors"
+                      style={{
+                        background:
+                          passwordStrength === -1
+                            ? i === 0
+                              ? "#ff7a84"
+                              : "rgba(255,255,255,.15)"
+                            : i < passwordStrength
+                              ? "var(--brand-fill)"
+                              : "rgba(255,255,255,.15)",
+                      }}
+                    />
+                  ))}
+                </div>
+              ) : null}
+
+              {isSignup ? (
+                <>
+                  <label className="sr-only" htmlFor="login-password-confirm">
+                    비밀번호 확인
+                  </label>
+                  <div
+                    className={
+                      passwordMismatch
+                        ? `${pillBaseClass} shadow-[inset_0_0_0_2px_#ff7a84]`
+                        : pillClass
+                    }
+                  >
+                    <Lock className="h-5 w-5 shrink-0" strokeWidth={1.8} />
+                    <input
+                      aria-invalid={passwordMismatch}
+                      autoComplete="new-password"
+                      className={pillInputClass}
+                      id="login-password-confirm"
+                      onChange={(e) => setPasswordConfirm(e.target.value)}
+                      placeholder="비밀번호 한 번 더 입력"
+                      type={showPasswordConfirm ? "text" : "password"}
+                      value={passwordConfirm}
+                    />
+                    <button
+                      aria-label={
+                        showPasswordConfirm ? "비밀번호 확인 숨기기" : "비밀번호 확인 보기"
+                      }
+                      className={eyeButtonClass}
+                      onClick={() => setShowPasswordConfirm((v) => !v)}
+                      type="button"
+                    >
+                      {showPasswordConfirm ? (
+                        <EyeOff className="h-5 w-5" strokeWidth={1.8} />
+                      ) : (
+                        <Eye className="h-5 w-5" strokeWidth={1.8} />
+                      )}
+                    </button>
+                  </div>
+                  {passwordMismatch ? (
+                    <p className={`flex items-center gap-1 px-4 ${errorTextClass}`}>
+                      <AlertCircle className="h-3.5 w-3.5" />
+                      비밀번호가 일치하지 않아요
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
+
+              {mode === "login" ? (
+                <label className="ml-2.5 flex min-h-8 w-max cursor-pointer items-center gap-2 text-[15px] font-medium">
+                  <input
+                    checked={remember}
+                    className="peer sr-only"
+                    onChange={(e) => changeRemember(e.target.checked)}
+                    type="checkbox"
+                  />
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-white peer-checked:bg-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white">
+                    {remember ? (
+                      <Check className="h-3.5 w-3.5 text-[#171b20]" strokeWidth={3.2} />
+                    ) : null}
+                  </span>
+                  로그인 상태 유지
+                </label>
+              ) : (
+                <div className="space-y-1.5 px-2.5">
+                  <label className="flex cursor-pointer items-start gap-2 text-[14px] leading-[1.6]">
+                    <input
+                      checked={agreedToTerms}
+                      className="peer sr-only"
+                      onChange={(e) => {
+                        setAgreedToTerms(e.target.checked);
+                        if (e.target.checked) setTermsError(false);
+                      }}
+                      type="checkbox"
+                    />
+                    <span className="mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-white peer-checked:bg-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white">
+                      {agreedToTerms ? (
+                        <Check className="h-3.5 w-3.5 text-[#171b20]" strokeWidth={3.2} />
+                      ) : null}
+                    </span>
+                    {/* 별도 이용약관 문서가 없어 두 링크 모두 /privacy로 연결한다. */}
+                    <span>
+                      <Link className="font-bold underline underline-offset-2" href="/privacy">
+                        이용약관
+                      </Link>{" "}
+                      및{" "}
+                      <Link className="font-bold underline underline-offset-2" href="/privacy">
+                        개인정보 처리방침
+                      </Link>
+                      에 동의합니다.
+                    </span>
+                  </label>
+                  {termsError ? (
+                    <p className={errorTextClass}>약관에 동의해야 회원가입을 진행할 수 있어요.</p>
+                  ) : null}
+                </div>
+              )}
+
               <button
-                aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
-                className={eyeButtonClass}
-                onClick={() => setShowPassword((v) => !v)}
-                type="button"
+                className="mt-0.5 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand)] text-[17px] font-bold text-white active:bg-[var(--brand-strong)] disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                disabled={submitting}
+                type="submit"
               >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" strokeWidth={1.8} />
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    {mode === "login" ? "계정 정보 확인 중..." : "계정 만드는 중..."}
+                  </>
+                ) : mode === "login" ? (
+                  <>로그인</>
                 ) : (
-                  <Eye className="h-5 w-5" strokeWidth={1.8} />
+                  <>회원가입</>
                 )}
               </button>
             </div>
 
-            {isSignup && password.length > 0 ? (
-              <div className="flex gap-[5px] px-4">
-                {[0, 1, 2, 3].map((i) => (
-                  <i
-                    key={i}
-                    className="h-[3px] flex-1 rounded-full transition-colors"
-                    style={{
-                      background:
-                        passwordStrength === -1
-                          ? i === 0
-                            ? "#ff7a84"
-                            : "rgba(255,255,255,.15)"
-                          : i < passwordStrength
-                            ? "var(--brand-fill)"
-                            : "rgba(255,255,255,.15)",
-                    }}
-                  />
-                ))}
-              </div>
-            ) : null}
-
-            {isSignup ? (
-              <>
-                <label className="sr-only" htmlFor="login-password-confirm">
-                  비밀번호 확인
-                </label>
-                <div
-                  className={
-                    passwordMismatch
-                      ? `${pillBaseClass} shadow-[inset_0_0_0_2px_#ff7a84]`
-                      : pillClass
-                  }
-                >
-                  <Lock className="h-5 w-5 shrink-0" strokeWidth={1.8} />
-                  <input
-                    aria-invalid={passwordMismatch}
-                    autoComplete="new-password"
-                    className={pillInputClass}
-                    id="login-password-confirm"
-                    onChange={(e) => setPasswordConfirm(e.target.value)}
-                    placeholder="비밀번호 한 번 더 입력"
-                    type={showPasswordConfirm ? "text" : "password"}
-                    value={passwordConfirm}
-                  />
-                  <button
-                    aria-label={
-                      showPasswordConfirm ? "비밀번호 확인 숨기기" : "비밀번호 확인 보기"
-                    }
-                    className={eyeButtonClass}
-                    onClick={() => setShowPasswordConfirm((v) => !v)}
-                    type="button"
-                  >
-                    {showPasswordConfirm ? (
-                      <EyeOff className="h-5 w-5" strokeWidth={1.8} />
-                    ) : (
-                      <Eye className="h-5 w-5" strokeWidth={1.8} />
-                    )}
-                  </button>
-                </div>
-                {passwordMismatch ? (
-                  <p className={`flex items-center gap-1 px-4 ${errorTextClass}`}>
-                    <AlertCircle className="h-3.5 w-3.5" />
-                    비밀번호가 일치하지 않아요
-                  </p>
-                ) : null}
-              </>
-            ) : null}
-
+            {/* 하단 링크 */}
             {mode === "login" ? (
-              <label className="ml-2.5 flex min-h-8 w-max cursor-pointer items-center gap-2 text-[15px] font-medium">
-                <input
-                  checked={remember}
-                  className="peer sr-only"
-                  onChange={(e) => changeRemember(e.target.checked)}
-                  type="checkbox"
-                />
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-white peer-checked:bg-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white">
-                  {remember ? (
-                    <Check className="h-3.5 w-3.5 text-[#171b20]" strokeWidth={3.2} />
-                  ) : null}
-                </span>
-                로그인 상태 유지
-              </label>
+              <nav className="mt-5 flex justify-center text-[15px] font-medium">
+                <Link className="px-5 py-1" href="/forgot-password">
+                  비밀번호 찾기
+                </Link>
+                <span aria-hidden className="my-1.5 w-px bg-white/55" />
+                <Link className="px-5 py-1" href="/signup">
+                  회원가입
+                </Link>
+              </nav>
             ) : (
-              <div className="space-y-1.5 px-2.5">
-                <label className="flex cursor-pointer items-start gap-2 text-[14px] leading-[1.6]">
-                  <input
-                    checked={agreedToTerms}
-                    className="peer sr-only"
-                    onChange={(e) => {
-                      setAgreedToTerms(e.target.checked);
-                      if (e.target.checked) setTermsError(false);
-                    }}
-                    type="checkbox"
-                  />
-                  <span className="mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-white peer-checked:bg-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white">
-                    {agreedToTerms ? (
-                      <Check className="h-3.5 w-3.5 text-[#171b20]" strokeWidth={3.2} />
-                    ) : null}
-                  </span>
-                  {/* 별도 이용약관 문서가 없어 두 링크 모두 /privacy로 연결한다. */}
-                  <span>
-                    <Link className="font-bold underline underline-offset-2" href="/privacy">
-                      이용약관
-                    </Link>{" "}
-                    및{" "}
-                    <Link className="font-bold underline underline-offset-2" href="/privacy">
-                      개인정보 처리방침
-                    </Link>
-                    에 동의합니다.
-                  </span>
-                </label>
-                {termsError ? (
-                  <p className={errorTextClass}>약관에 동의해야 회원가입을 진행할 수 있어요.</p>
-                ) : null}
-              </div>
+              <p className="mt-5 text-center text-[15px] font-medium">
+                이미 계정이 있으신가요?{" "}
+                <Link className="font-bold underline underline-offset-2" href="/login">
+                  로그인
+                </Link>
+              </p>
             )}
-
-            <button
-              className="mt-0.5 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand)] text-[17px] font-bold text-white active:bg-[var(--brand-strong)] disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              disabled={submitting}
-              type="submit"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  {mode === "login" ? "계정 정보 확인 중..." : "계정 만드는 중..."}
-                </>
-              ) : mode === "login" ? (
-                <>로그인</>
-              ) : (
-                <>회원가입</>
-              )}
-            </button>
           </div>
-
-          {/* 하단 링크 */}
-          {mode === "login" ? (
-            <nav className="animate-auth-mode-in mt-5 flex justify-center text-[15px] font-medium">
-              <Link className="px-5 py-1" href="/forgot-password">
-                비밀번호 찾기
-              </Link>
-              <span aria-hidden className="my-1.5 w-px bg-white/55" />
-              <Link className="px-5 py-1" href="/signup">
-                회원가입
-              </Link>
-            </nav>
-          ) : (
-            <p className="animate-auth-mode-in mt-5 text-center text-[15px] font-medium">
-              이미 계정이 있으신가요?{" "}
-              <Link className="font-bold underline underline-offset-2" href="/login">
-                로그인
-              </Link>
-            </p>
-          )}
         </form>
 
         {/* 성공 오버레이 */}
