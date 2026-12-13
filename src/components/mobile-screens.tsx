@@ -206,7 +206,7 @@ export function NotificationsScreen() {
         {/* 문장 대신 숫자 자체를 크게 보여줍니다(장식 대신 숫자로 위계를 줌).
             "200종목 중 스크리너 통과"를 작은 라벨로 먼저 읽고 큰 숫자가 따라오는
             구조라 "111/200" 같은 약식 표기보다 뜻이 바로 읽혀요. */}
-        <div className="rounded-lg bg-white p-5 ring-1 ring-[#e5e8eb]">
+        <div className="overflow-hidden rounded-lg bg-white p-5 ring-1 ring-[#e5e8eb]">
           <p className="text-[13px] font-medium text-[#6b7684]">
             {stocks.length > 0
               ? `${stocks.length}종목 중 스크리너 통과`
@@ -241,9 +241,8 @@ export function NotificationsScreen() {
             조건을 볼 수 있어요.
           </p>
           <ScreenerCriteria />
+          <HomeWatchlistLink />
         </div>
-
-        <HomeWatchlistLink />
 
         {/* 연동 상태·유니버스 새로고침은 관리자 계정에서만 렌더링돼요(세 컴포넌트
             모두 비관리자에겐 null). 내용이 없으면 줄 자체도 숨깁니다. */}
@@ -524,8 +523,9 @@ function HomeHeader() {
   );
 }
 
-// 홈 상단은 하단 "관심" 탭과 역할이 겹치지 않도록 한 줄 링크로 둔다.
-// 이름과 개수는 실제 세션과 관심종목 기준이다.
+// 요약 카드 맨 아래 한 줄. 예전엔 별도 카드(두 줄)였는데 첫 화면에서 종목이
+// 3개밖에 안 보여서 요약 카드 안으로 넣었어요. 하단 "관심" 탭과 역할이 겹치지
+// 않도록 개수와 링크만 둡니다.
 function HomeWatchlistLink() {
   const { data: session } = useSession();
   const watchlistCount = useWatchlistCount();
@@ -533,18 +533,11 @@ function HomeWatchlistLink() {
 
   return (
     <Link
-      className="mt-3 flex min-h-16 items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-[#e5e8eb] active:bg-[#f7f8fa]"
+      className="-mx-5 -mb-5 mt-4 flex h-12 items-center justify-between gap-3 border-t border-[#eef0f2] px-5 text-[14px] active:bg-[#f7f8fa]"
       href={loggedIn ? "/watchlist" : "/login"}
     >
-      <span className="min-w-0">
-        <span className="block text-[15px] font-semibold text-[#191f28]">
-          {loggedIn ? `관심종목 ${watchlistCount}개` : "로그인하고 시작하기"}
-        </span>
-        <span className="mt-0.5 block break-keep text-[13px] text-[#6b7684]">
-          {loggedIn
-            ? "새 공시가 뜨면 알림으로 알려드려요"
-            : "관심종목을 등록하고 공시 알림을 받아보세요"}
-        </span>
+      <span className="font-semibold text-[#191f28]">
+        {loggedIn ? `관심종목 ${watchlistCount}개` : "로그인하고 관심종목 알림 받기"}
       </span>
       <ChevronRight className="h-5 w-5 shrink-0 text-[#6b7684]" />
     </Link>
@@ -628,9 +621,11 @@ function PagedStockList({
   // 위에 고정 상단바가 있는 화면(검색)은 그 높이만큼 "top-14"를 넘겨요.
   stickyTop?: "top-0" | "top-14";
 }) {
-  // 정렬 필드를 아무것도 안 고르면(null) "기본 순서"예요. 버튼을 누를 때마다
-  // 없음 → 자연방향 → 반대방향 → 없음, 3단으로 순환합니다.
-  const [sortField, setSortField] = useState<SortField | null>(null);
+  // 기본 정렬은 시가총액 내림차순(서버의 "정렬 안 함" 순서와 같음). 예전엔
+  // null(기본 순서)일 때 어떤 탭도 선택 표시가 안 돼서 지금 무슨 순서인지
+  // 알 수 없었어요. 이제 항상 탭 하나가 선택돼 있고, 같은 탭을 다시 누르면
+  // 방향만 바뀝니다.
+  const [sortField, setSortField] = useState<SortField>("cap");
   const [sortDir, setSortDir] = useState<SortDirection>("desc");
 
   function handleSortClick(field: SortField, naturalDirection: SortDirection) {
@@ -639,11 +634,7 @@ function PagedStockList({
       setSortDir(naturalDirection);
       return;
     }
-    if (sortDir === naturalDirection) {
-      setSortDir(naturalDirection === "asc" ? "desc" : "asc");
-      return;
-    }
-    setSortField(null);
+    setSortDir(sortDir === "asc" ? "desc" : "asc");
   }
 
   const {
@@ -934,6 +925,28 @@ function ScoreMeter({ pass, score }: { pass: boolean; score: number }) {
   );
 }
 
+// 등락률 방향. 소수 둘째 자리에서 반올림하면 0.00%가 되는 값은 보합으로 보고
+// 빨강/파랑 대신 회색, 부호 없이 보여준다(+0.00%가 상승처럼 보이던 문제).
+function changeTone(chg: number): "up" | "down" | "flat" {
+  if (Math.abs(chg) < 0.005) return "flat";
+  return chg > 0 ? "up" : "down";
+}
+
+// 홈·검색·관심종목 행의 등락률 한 줄.
+function ChangeRate({ chg }: { chg: number }) {
+  const tone = changeTone(chg);
+  return (
+    <p
+      className={`mt-0.5 text-[13px] font-medium tabular-nums ${
+        tone === "up" ? "text-[#e03131]" : tone === "down" ? "text-[#1b64da]" : "text-[#6b7684]"
+      }`}
+    >
+      {tone === "up" ? "+" : tone === "down" ? "-" : ""}
+      {Math.abs(chg).toFixed(2)}%
+    </p>
+  );
+}
+
 // stock 참조가 바뀌지 않으면(이번 틱에 시세 변화 없음) 리렌더를 건너뛴다.
 // useMergedStocksWithLive/useLiveStocks가 티커별 참조를 유지하므로 memo가 유효하다.
 //
@@ -951,7 +964,6 @@ const StockRow = memo(function StockRow({
 }) {
   const score = screenerScore(stock);
   const pass = score >= SCREENER_PASS_THRESHOLD;
-  const up = stock.chg >= 0;
   const rec = getRecommendation(stock, sectorAvgPer, sectorAvgPbr);
   return (
     <Link
@@ -978,6 +990,7 @@ const StockRow = memo(function StockRow({
           </span>
           <span className="truncate">
             · {rec.label}
+            {rec.tag ? `(${rec.tag})` : ""}
             {stock.macdRebound ? " · 반등 기대" : ""}
           </span>
         </p>
@@ -986,12 +999,7 @@ const StockRow = memo(function StockRow({
         <p className="text-[17px] font-bold tabular-nums tracking-[-0.01em] text-[#191f28]">
           {formatKRW(stock.price)}
         </p>
-        <p
-          className={`mt-0.5 text-[13px] font-medium tabular-nums ${up ? "text-[#e03131]" : "text-[#1b64da]"}`}
-        >
-          {up ? "+" : "-"}
-          {Math.abs(stock.chg).toFixed(2)}%
-        </p>
+        <ChangeRate chg={stock.chg} />
       </div>
     </Link>
   );
@@ -1950,7 +1958,7 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
     sectorAvgPer[stock.sector],
     sectorAvgPbr[stock.sector],
   );
-  const up = stock.chg >= 0;
+  const tone = changeTone(stock.chg);
 
   return (
     <AppShell>
@@ -1977,9 +1985,10 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
             {formatKRW(stock.price)}원
           </p>
           <p
-            className={`mt-1 text-sm font-bold ${up ? "text-[#f04452]" : "text-[#1b64da]"}`}
+            className={`mt-1 text-sm font-bold ${tone === "up" ? "text-[#f04452]" : tone === "down" ? "text-[#1b64da]" : "text-[#6b7684]"}`}
           >
-            {up ? "▲" : "▼"} {Math.abs(stock.chg).toFixed(2)}% 오늘
+            {tone === "up" ? "▲ " : tone === "down" ? "▼ " : ""}
+            {Math.abs(stock.chg).toFixed(2)}% 오늘
           </p>
           {heart.error ? (
             <p className="mt-1 text-xs font-semibold text-[#f04452]">
@@ -2658,7 +2667,6 @@ function WatchlistRow({
 
   const score = screenerScore(stock);
   const pass = score >= SCREENER_PASS_THRESHOLD;
-  const up = stock.chg >= 0;
 
   return (
     <div className="flex items-center gap-1 border-b border-[#eef0f2] py-3">
@@ -2693,12 +2701,7 @@ function WatchlistRow({
         <p className="text-[15px] font-semibold tabular-nums text-[#191f28]">
           {formatKRW(stock.price)}
         </p>
-        <p
-          className={`mt-0.5 text-[13px] font-medium tabular-nums ${up ? "text-[#e03131]" : "text-[#1b64da]"}`}
-        >
-          {up ? "+" : "-"}
-          {Math.abs(stock.chg).toFixed(2)}%
-        </p>
+        <ChangeRate chg={stock.chg} />
       </div>
       <DeleteWatchlistButton
         busy={busy}

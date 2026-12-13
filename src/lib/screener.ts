@@ -144,6 +144,9 @@ export type Recommendation = {
   strength: RecommendationStrength;
   label: string;
   reason: string;
+  // 목록 행에 라벨 옆 괄호로 붙이는 짧은 이유(보류·주의만). 점수가 4/4인데
+  // "보류"로 보이면 왜인지 알 수 없어서 넣었어요. 예: "보류(과매수)".
+  tag?: string;
   valuationAvailable: boolean;
 };
 
@@ -169,6 +172,7 @@ export function getRecommendation(
       signal: "sell",
       strength: null,
       label: "주의",
+      tag: overbought ? "과매수" : overvalued ? "고평가" : "추세 약함",
       reason:
         (overbought
           ? "5일선이 20일선 아래(하락 추세)인데 RSI는 과매수 구간이라 되돌림 위험이 있어요."
@@ -205,7 +209,21 @@ export function getRecommendation(
     };
   }
 
-  const holdReason = oversold
+  const holdTag = overbought
+    ? "과매수"
+    : oversold
+      ? "과매도"
+      : overvalued
+        ? "고평가"
+        : passScore && !valuationAvailable
+          ? "PER·PBR 없음"
+          : passScore
+            ? "저평가 아님"
+            : undefined;
+
+  const holdReason = overbought
+    ? "RSI가 과매수 구간이라 단기 되돌림 위험이 있어 조건충족으로 올리진 않았어요."
+    : oversold
     ? "RSI가 과매도 구간이라 반등 여부를 좀 더 지켜볼 필요가 있어요."
     : overvalued && detail
       ? `조건은 일부 충족했지만 ${detail} 조건충족으로 보기엔 부담스러워요.`
@@ -219,6 +237,7 @@ export function getRecommendation(
     signal: "hold",
     strength: null,
     label: "보류",
+    tag: holdTag,
     reason: holdReason,
     valuationAvailable,
   };
