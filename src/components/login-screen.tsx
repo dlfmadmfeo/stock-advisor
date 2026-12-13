@@ -522,3 +522,46 @@ export function LoginScreen({ mode }: { mode: Mode }) {
     </main>
   );
 }
+
+// /login, /signup 사이를 오갈 때 쓰는 loading.tsx 폴백.
+// 공통 RouteLoadingFallback(밝은 배경 + 하단 탭)을 쓰면 차콜 화면 사이에 흰 화면이
+// 번쩍여서, 같은 배경에 로고만 보여준다. 폼 자리는 보이지 않게 같은 높이로 잡아
+// 두어서 페이지가 뜰 때 로고 위치가 움직이지 않는다.
+export function AuthLoadingFallback({ mode }: { mode: Mode }) {
+  const slot = "h-14 rounded-full";
+  return (
+    <main className="grid min-h-dvh place-items-center bg-[#171b20] p-0 sm:bg-[#0f1215] sm:p-4">
+      <div className="relative flex h-dvh w-full max-w-md flex-col overflow-hidden bg-gradient-to-b from-[#23282f] to-[#171b20] text-white sm:h-[840px] sm:rounded-lg">
+        <div className="flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10">
+          <div className="flex min-h-[160px] flex-1 items-center justify-center gap-2.5">
+            <TrendingUp className="h-9 w-9 shrink-0" strokeWidth={2.6} />
+            <p className="text-[32px] font-extrabold tracking-[-0.04em]">주식 어드바이저</p>
+          </div>
+
+          <div aria-hidden className="invisible flex flex-col gap-3">
+            <div className={slot} />
+            <div className={slot} />
+            {mode === "signup" ? <div className={slot} /> : null}
+            {mode === "login" ? (
+              <div className="ml-2.5 min-h-8 text-[15px]">로그인 상태 유지</div>
+            ) : (
+              <div className="px-2.5 pl-[38px] text-[14px] leading-[1.6]">
+                이용약관 및 개인정보 처리방침에 동의합니다.
+              </div>
+            )}
+            <div className={`mt-0.5 ${slot}`} />
+          </div>
+          <div
+            aria-hidden
+            className={`invisible mt-5 text-[15px] font-medium ${mode === "login" ? "py-1" : ""}`}
+          >
+            &nbsp;
+          </div>
+        </div>
+        <span className="sr-only" role="status">
+          불러오는 중
+        </span>
+      </div>
+    </main>
+  );
+}

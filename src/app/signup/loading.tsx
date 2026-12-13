@@ -1,5 +1,5 @@
-import { RouteLoadingFallback } from "@/components/route-loading";
+import { AuthLoadingFallback } from "@/components/login-screen";
 
 export default function Loading() {
-  return <RouteLoadingFallback />;
+  return <AuthLoadingFallback mode="signup" />;
 }
