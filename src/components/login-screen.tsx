@@ -251,7 +251,7 @@ export function LoginScreen({ mode }: { mode: Mode }) {
       >
         <form
           noValidate
-          className="animate-auth-mode-in flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10"
+          className="flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10"
           onSubmit={handleSubmit}
         >
           {/* 브랜딩: 남는 세로 공간 한가운데 */}
@@ -263,8 +263,9 @@ export function LoginScreen({ mode }: { mode: Mode }) {
           </div>
 
           {/* 폼 + 하단 링크: 두 화면 모두 같은 최소 높이(회원가입 기준)로 잡아서
-              위쪽 로고가 로그인/회원가입에서 같은 높이에 오게 한다. */}
-          <div className="flex min-h-[340px] flex-col justify-end">
+              위쪽 로고가 로그인/회원가입/전환 화면에서 같은 높이에 오게 한다.
+              로고는 고정하고 이 묶음만 서서히 나타난다. */}
+          <div className="animate-auth-mode-in flex min-h-[340px] flex-col justify-end">
             <div className="flex flex-col gap-3">
               <label className="sr-only" htmlFor="login-email">
                 이메일
@@ -528,11 +529,19 @@ export function LoginScreen({ mode }: { mode: Mode }) {
 
 // /login, /signup 사이를 오갈 때 쓰는 loading.tsx 폴백.
 // 공통 RouteLoadingFallback(밝은 배경 + 하단 탭)을 쓰면 차콜 화면 사이에 흰 화면이
-// 번쩍여서, 같은 차콜 배경만 보여준다.
+// 번쩍여서, 같은 배경에 로고만 보여준다. 아래 폼 자리를 LoginScreen과 같은
+// 최소 높이(340px)로 비워 둬서 로고가 실제 화면과 같은 높이에 온다.
 export function AuthLoadingFallback() {
   return (
     <main className="grid min-h-dvh place-items-center bg-[#171b20] p-0 sm:bg-[#0f1215] sm:p-4">
-      <div className="h-dvh w-full max-w-md bg-gradient-to-b from-[#23282f] to-[#171b20] sm:h-[840px] sm:rounded-lg">
+      <div className="relative flex h-dvh w-full max-w-md flex-col overflow-hidden bg-gradient-to-b from-[#23282f] to-[#171b20] text-white sm:h-[840px] sm:rounded-lg">
+        <div className="flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10">
+          <div className="flex min-h-[160px] flex-1 items-center justify-center gap-2.5">
+            <TrendingUp className="h-9 w-9 shrink-0" strokeWidth={2.6} />
+            <p className="text-[32px] font-extrabold tracking-[-0.04em]">주식 어드바이저</p>
+          </div>
+          <div aria-hidden className="min-h-[340px]" />
+        </div>
         <span className="sr-only" role="status">
           불러오는 중
         </span>
