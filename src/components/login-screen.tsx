@@ -237,7 +237,7 @@ export function LoginScreen({ mode }: { mode: Mode }) {
     "flex h-14 items-center gap-3 rounded-full bg-white/10 pl-[22px] pr-2 text-white transition-[background-color,box-shadow] focus-within:bg-white/[0.14]";
   const pillClass = `${pillBaseClass} focus-within:shadow-[inset_0_0_0_2px_#fff]`;
   const pillInputClass =
-    "h-full min-w-0 flex-1 bg-transparent text-base font-medium text-white outline-none placeholder:text-white/85";
+    "autofill-dark h-full min-w-0 flex-1 bg-transparent text-base font-medium text-white outline-none placeholder:text-white/85";
   const eyeButtonClass =
     "grid h-10 w-10 shrink-0 place-items-center rounded-full text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
   // 어두운 배경에서 읽히는 빨강(#ff7a84, 배경 대비 6:1 이상).

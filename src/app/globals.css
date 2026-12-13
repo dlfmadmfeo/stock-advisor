@@ -133,3 +133,19 @@ input[type="checkbox"]:not(:disabled),
 input[type="radio"]:not(:disabled) {
   cursor: pointer;
 }
+
+/* 다크 입력칸(로그인·회원가입) 자동완성 색 덮어쓰기 방지.
+   Chrome/WebView가 자동완성된 input에 연파랑 배경과 검정 글자를 강제로 칠해서
+   차콜 pill 안에 흰 사각형이 생긴다. 배경 전환을 사실상 무한히 늦춰 투명을
+   유지하고, 글자색은 흰색으로 고정한다. */
+.autofill-dark:-webkit-autofill,
+.autofill-dark:-webkit-autofill:hover,
+.autofill-dark:-webkit-autofill:focus,
+.autofill-dark:-webkit-autofill:active {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+.autofill-dark:autofill {
+  -webkit-text-fill-color: #fff;
+}
