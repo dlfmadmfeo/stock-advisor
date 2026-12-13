@@ -63,20 +63,20 @@ export function ResetPasswordScreen() {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-[#f2f4f6] p-0 sm:p-4">
+    <main className="grid min-h-dvh place-items-center bg-[var(--c-fill)] p-0 sm:p-4">
       <div
-        className="relative flex h-dvh w-full max-w-md flex-col overflow-hidden bg-white sm:h-[840px] sm:rounded-lg sm:border sm:border-[#e5e8eb]"
+        className="relative flex h-dvh w-full max-w-md flex-col overflow-hidden bg-[var(--c-surface)] sm:h-[840px] sm:rounded-lg sm:border sm:border-[var(--c-line)]"
         data-testid="reset-password-webview"
       >
         {token === undefined ? null : token === null ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <div className="grid h-14 w-14 place-items-center rounded-lg bg-[#fff0f0]">
-              <AlertCircle className="h-7 w-7 text-[#f04452]" />
+            <div className="grid h-14 w-14 place-items-center rounded-lg bg-[var(--c-danger-bg)]">
+              <AlertCircle className="h-7 w-7 text-[var(--c-up)]" />
             </div>
-            <h1 className="mt-4 text-[17px] font-bold text-[#191f28]">
+            <h1 className="mt-4 text-[17px] font-bold text-[var(--c-fg)]">
               링크가 만료됐거나 올바르지 않아요
             </h1>
-            <p className="mt-2 text-[13px] leading-6 text-[#6b7684]">
+            <p className="mt-2 text-[13px] leading-6 text-[var(--c-fg-3)]">
               비밀번호 재설정을 다시 요청해주세요.
             </p>
             <Link
@@ -88,21 +88,21 @@ export function ResetPasswordScreen() {
           </div>
         ) : (
           <form className="flex flex-1 flex-col px-6 pb-8 pt-10" onSubmit={handleSubmit}>
-            <h1 className="text-[19px] font-bold tracking-tight text-[#191f28]">
+            <h1 className="text-[19px] font-bold tracking-tight text-[var(--c-fg)]">
               새 비밀번호 설정
             </h1>
-            <p className="mt-1.5 text-xs leading-5 text-[#6b7684]">
+            <p className="mt-1.5 text-xs leading-5 text-[var(--c-fg-3)]">
               새로 쓸 비밀번호를 입력해주세요.
             </p>
 
             <div className="mt-7 space-y-[7px]">
-              <label className="text-[12.5px] font-bold text-[#6b7684]" htmlFor="reset-password">
+              <label className="text-[12.5px] font-bold text-[var(--c-fg-3)]" htmlFor="reset-password">
                 새 비밀번호
               </label>
               <div className="relative">
                 <input
                   autoComplete="new-password"
-                  className="h-[50px] w-full rounded-md border border-[#e5e8eb] bg-[#f9fafb] pl-4 pr-10 text-[14.5px] text-[#191f28] outline-none transition-colors placeholder:text-[#b0b8c1] focus:border-[var(--brand)] focus:bg-white focus:ring-1 focus:ring-[var(--brand)]"
+                  className="h-[50px] w-full rounded-md border border-[var(--c-line)] bg-[var(--c-fill)] pl-4 pr-10 text-[14.5px] text-[var(--c-fg)] outline-none transition-colors placeholder:text-[var(--c-fg-4)] focus:border-[var(--brand)] focus:bg-[var(--c-surface)] focus:ring-1 focus:ring-[var(--brand)]"
                   id="reset-password"
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={`${MIN_PASSWORD_LENGTH}자 이상 입력해주세요`}
@@ -111,7 +111,7 @@ export function ResetPasswordScreen() {
                 />
                 <button
                   aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6b7684]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--c-fg-3)]"
                   onClick={() => setShowPassword((v) => !v)}
                   type="button"
                 >
@@ -126,7 +126,7 @@ export function ResetPasswordScreen() {
 
             <div className="mt-[18px] space-y-[7px]">
               <label
-                className="text-[12.5px] font-bold text-[#6b7684]"
+                className="text-[12.5px] font-bold text-[var(--c-fg-3)]"
                 htmlFor="reset-password-confirm"
               >
                 새 비밀번호 확인
@@ -134,10 +134,10 @@ export function ResetPasswordScreen() {
               <div className="relative">
                 <input
                   autoComplete="new-password"
-                  className={`h-[50px] w-full rounded-md border bg-[#f9fafb] pl-4 pr-4 text-[14.5px] text-[#191f28] outline-none transition-colors placeholder:text-[#b0b8c1] focus:bg-white focus:ring-1 ${
+                  className={`h-[50px] w-full rounded-md border bg-[var(--c-fill)] pl-4 pr-4 text-[14.5px] text-[var(--c-fg)] outline-none transition-colors placeholder:text-[var(--c-fg-4)] focus:bg-[var(--c-surface)] focus:ring-1 ${
                     passwordMismatch
-                      ? "border-[#f04452] bg-[#fff6f6] focus:border-[#f04452] focus:ring-[#f04452]"
-                      : "border-[#e5e8eb] focus:border-[var(--brand)] focus:ring-[var(--brand)]"
+                      ? "border-[var(--c-up)] bg-[var(--c-danger-bg)] focus:border-[var(--c-up)] focus:ring-[var(--c-up)]"
+                      : "border-[var(--c-line)] focus:border-[var(--brand)] focus:ring-[var(--brand)]"
                   }`}
                   id="reset-password-confirm"
                   onChange={(e) => setPasswordConfirm(e.target.value)}
@@ -147,7 +147,7 @@ export function ResetPasswordScreen() {
                 />
               </div>
               {passwordMismatch ? (
-                <p className="flex items-center gap-1 text-[11.5px] font-semibold text-[#f04452]">
+                <p className="flex items-center gap-1 text-[11.5px] font-semibold text-[var(--c-up)]">
                   <AlertCircle className="h-3 w-3" />
                   비밀번호가 일치하지 않아요
                 </p>
@@ -172,7 +172,7 @@ export function ResetPasswordScreen() {
         )}
 
         {toast ? (
-          <div className="absolute left-1/2 top-6 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-[#191f28] px-4 py-3 text-[13px] font-medium text-white">
+          <div className="absolute left-1/2 top-6 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-[var(--c-fg)] px-4 py-3 text-[13px] font-medium text-[var(--c-bg)]">
             <Info className="h-4 w-4 text-[var(--brand)]" />
             {toast}
           </div>

@@ -67,32 +67,32 @@ export function DeleteAccountForm() {
 
   return (
     <form className="px-5 pb-8 pt-3 lg:max-w-[640px] lg:px-8" onSubmit={handleDelete}>
-      <div className="rounded-lg bg-[#fff4f4] p-4 ring-1 ring-[#f9d3d6]">
-        <p className="flex items-center gap-1.5 text-sm font-bold text-[#f04452]">
+      <div className="rounded-lg bg-[var(--c-danger-bg)] p-4 ring-1 ring-[var(--c-danger-line)]">
+        <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--c-up)]">
           <AlertTriangle className="h-4 w-4" />
           탈퇴하면 아래 정보가 모두 삭제돼요
         </p>
-        <ul className="mt-2.5 list-disc space-y-1 pl-5 text-[13px] font-medium leading-5 text-[#4e5968]">
+        <ul className="mt-2.5 list-disc space-y-1 pl-5 text-[13px] font-medium leading-5 text-[var(--c-fg-2)]">
           {DELETED_ITEMS.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p className="mt-3 text-[12px] font-semibold text-[#6b7684]">
+        <p className="mt-3 text-[12px] font-semibold text-[var(--c-fg-3)]">
           탈퇴 후에도 같은 이메일로 다시 가입할 수 있어요.
         </p>
       </div>
 
       <div className="mt-5 space-y-[7px]">
-        <label className="text-[12.5px] font-bold text-[#6b7684]" htmlFor="delete-password">
+        <label className="text-[12.5px] font-bold text-[var(--c-fg-3)]" htmlFor="delete-password">
           현재 비밀번호
         </label>
         <div className="relative">
           <input
             autoComplete="current-password"
-            className={`h-[50px] w-full rounded-md border bg-white pl-4 pr-11 text-[14.5px] text-[#191f28] outline-none transition-colors placeholder:text-[#b0b8c1] focus:ring-4 ${
+            className={`h-[50px] w-full rounded-md border bg-[var(--c-surface)] pl-4 pr-11 text-[14.5px] text-[var(--c-fg)] outline-none transition-colors placeholder:text-[var(--c-fg-4)] focus:ring-4 ${
               error
-                ? "border-[#f04452] focus:border-[#f04452] focus:ring-[#f04452]/10"
-                : "border-[#e5e8eb] focus:border-[#f04452] focus:ring-[#f04452]/10"
+                ? "border-[var(--c-up)] focus:border-[var(--c-up)] focus:ring-[var(--c-up)]/10"
+                : "border-[var(--c-line)] focus:border-[var(--c-up)] focus:ring-[var(--c-up)]/10"
             }`}
             id="delete-password"
             onChange={(e) => {
@@ -106,24 +106,24 @@ export function DeleteAccountForm() {
           />
           <button
             aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#6b7684]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--c-fg-3)]"
             onClick={() => setShowPassword((v) => !v)}
             type="button"
           >
             {showPassword ? <EyeOff className="h-[17px] w-[17px]" /> : <Eye className="h-[17px] w-[17px]" />}
           </button>
         </div>
-        {error ? <p className="text-[12px] font-semibold text-[#f04452]">{error}</p> : null}
+        {error ? <p className="text-[12px] font-semibold text-[var(--c-up)]">{error}</p> : null}
         {/* 탈퇴엔 비밀번호가 필요해서, 잊은 사람이 막히지 않게 재설정 경로를 열어둠. */}
         <Link className="inline-block text-[12px] font-semibold text-[var(--brand)]" href="/forgot-password">
           비밀번호를 잊으셨나요?
         </Link>
       </div>
 
-      <label className="mt-4 flex cursor-pointer items-start gap-[9px] text-[13px] leading-[1.6] text-[#4e5968]">
+      <label className="mt-4 flex cursor-pointer items-start gap-[9px] text-[13px] leading-[1.6] text-[var(--c-fg-2)]">
         <input
           checked={agreed}
-          className="mt-[3px] h-4 w-4 shrink-0 rounded border-[#c3c9d1] text-[#f04452] focus:ring-[#f04452]/30"
+          className="mt-[3px] h-4 w-4 shrink-0 rounded border-[var(--c-fg-4)] text-[var(--c-up)] focus:ring-[var(--c-up)]/30"
           onChange={(e) => setAgreed(e.target.checked)}
           type="checkbox"
         />
@@ -131,7 +131,7 @@ export function DeleteAccountForm() {
       </label>
 
       <button
-        className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-md bg-[#f04452] text-[15px] font-bold text-white transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-md bg-[var(--c-danger)] text-[15px] font-bold text-white transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
         disabled={!canSubmit}
         type="submit"
       >

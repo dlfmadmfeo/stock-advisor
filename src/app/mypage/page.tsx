@@ -35,37 +35,37 @@ export default async function MyPagePage() {
       <TopBar title="마이페이지" />
       <section className="px-5 pb-8 pt-3 lg:max-w-[640px] lg:px-8">
         {/* 프로필과 통계를 카드 하나로 묶고, 안쪽 구분선으로만 나눈다. */}
-        <div className="overflow-hidden rounded-lg bg-white ring-1 ring-[#e5e8eb]">
+        <div className="overflow-hidden rounded-lg bg-[var(--c-surface)] ring-1 ring-[var(--c-line)]">
           <div className="flex items-center gap-3 p-4">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--brand)] text-sm font-bold text-white">
               {namePart[0]?.toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="truncate text-[16px] font-bold tracking-[-0.02em] text-[#191f28]">
+              <h1 className="truncate text-[16px] font-bold tracking-[-0.02em] text-[var(--c-fg)]">
                 {namePart}님
               </h1>
-              <p className="mt-0.5 truncate text-[12px] font-medium text-[#6b7684]">
+              <p className="mt-0.5 truncate text-[12px] font-medium text-[var(--c-fg-3)]">
                 {user.email}
               </p>
               {joinedAt ? (
-                <p className="mt-0.5 text-[12px] text-[#6b7684]">
+                <p className="mt-0.5 text-[12px] text-[var(--c-fg-3)]">
                   {joinedAt} 가입
                 </p>
               ) : null}
             </div>
           </div>
-          <div className="grid grid-cols-2 border-t border-[#f2f4f6]">
-            <div className="border-r border-[#f2f4f6] px-4 py-3 text-center">
-              <p className="text-[12px] text-[#6b7684]">관심종목</p>
-              <p className="mt-1 text-base font-bold tracking-[-0.02em] text-[#191f28]">
+          <div className="grid grid-cols-2 border-t border-[var(--c-fill)]">
+            <div className="border-r border-[var(--c-fill)] px-4 py-3 text-center">
+              <p className="text-[12px] text-[var(--c-fg-3)]">관심종목</p>
+              <p className="mt-1 text-base font-bold tracking-[-0.02em] text-[var(--c-fg)]">
                 {watchlistCount}개
               </p>
             </div>
             <div className="px-4 py-3 text-center">
-              <p className="text-[12px] text-[#6b7684]">공시 알림</p>
+              <p className="text-[12px] text-[var(--c-fg-3)]">공시 알림</p>
               <p
                 className={`mt-1 text-base font-bold tracking-[-0.02em] ${
-                  notificationsOn ? "text-[var(--brand)]" : "text-[#6b7684]"
+                  notificationsOn ? "text-[var(--brand)]" : "text-[var(--c-fg-3)]"
                 }`}
               >
                 {notificationsOn ? "켜짐" : "꺼짐"}
@@ -95,7 +95,7 @@ export default async function MyPagePage() {
         {/* 회원 탈퇴: 로그아웃 버튼과 구분되는 텍스트 링크. 탈퇴가 막힌 계정(데모·관리자)에는 숨긴다. */}
         {accountDeletionBlockReason(user) ? null : (
           <div className="mt-5 text-center">
-            <Link className="text-[12px] font-semibold text-[#6b7684] underline" href="/mypage/delete">
+            <Link className="text-[12px] font-semibold text-[var(--c-fg-3)] underline" href="/mypage/delete">
               회원 탈퇴
             </Link>
           </div>

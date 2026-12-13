@@ -27,24 +27,24 @@ export function LogoutConfirmModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-[#191f28]/45 px-6">
-      <div className="w-full max-w-[280px] rounded-lg bg-white p-5 text-center">
-        <p className="text-sm font-bold text-[#191f28]">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 px-6">
+      <div className="w-full max-w-[280px] rounded-lg bg-[var(--c-surface)] p-5 text-center">
+        <p className="text-sm font-bold text-[var(--c-fg)]">
           로그아웃 하시겠어요?
         </p>
-        <p className="mt-1 text-xs font-medium text-[#6b7684]">
+        <p className="mt-1 text-xs font-medium text-[var(--c-fg-3)]">
           다시 로그인해야 이용할 수 있어요.
         </p>
         <div className="mt-4 flex gap-2">
           <button
-            className="h-10 flex-1 rounded-md bg-[#f2f4f6] text-xs font-bold text-[#4e5968]"
+            className="h-10 flex-1 rounded-md bg-[var(--c-fill)] text-xs font-bold text-[var(--c-fg-2)]"
             onClick={onCancel}
             type="button"
           >
             취소
           </button>
           <button
-            className="h-10 flex-1 rounded-md bg-[#f04452] text-xs font-bold text-white"
+            className="h-10 flex-1 rounded-md bg-[var(--c-danger)] text-xs font-bold text-white"
             onClick={async () => {
               // session-guard.tsx가 이 직후의 세션 null 전이를 "직접
               // 로그아웃"으로 알아보고 만료 안내를 건너뛰게 하는 플래그.
@@ -80,7 +80,7 @@ export function LogoutButton() {
   return (
     <>
       <button
-        className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-md border border-[#f0999b] bg-white text-sm font-bold text-[#f04452] active:scale-[0.98]"
+        className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-md border border-[var(--c-danger-line)] bg-[var(--c-surface)] text-sm font-bold text-[var(--c-up)] active:scale-[0.98]"
         onClick={() => setConfirmOpen(true)}
         type="button"
       >

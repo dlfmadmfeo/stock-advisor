@@ -27,9 +27,9 @@ export function TopBar({
   rightHref?: string;
 }) {
   const buttonClass =
-    "grid h-11 w-11 place-items-center rounded-md text-[#333d4b] active:bg-[#f2f4f6] [&_svg]:h-5 [&_svg]:w-5";
+    "grid h-11 w-11 place-items-center rounded-md text-[var(--c-fg)] active:bg-[var(--c-fill)] [&_svg]:h-5 [&_svg]:w-5";
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between border-b border-[#eef0f2] bg-white px-3 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between border-b border-[var(--c-line)] bg-[var(--c-surface)] px-3 lg:px-8">
       <div className="flex w-11 items-center justify-start">
         {left ? (
           onLeftClick ? (
@@ -43,7 +43,7 @@ export function TopBar({
           <div className="h-11 w-11" />
         )}
       </div>
-      <h1 className="text-[17px] font-bold tracking-[-0.01em] text-[#191f28]">
+      <h1 className="text-[17px] font-bold tracking-[-0.01em] text-[var(--c-fg)]">
         {title}
       </h1>
       <div className="flex w-11 items-center justify-end">
@@ -69,7 +69,7 @@ export function TopBar({
 
 export function IconButton({ children }: { children: React.ReactNode }) {
   return (
-    <button className="grid h-11 w-11 place-items-center rounded-md text-[#333d4b] active:bg-[#f2f4f6] [&_svg]:h-5 [&_svg]:w-5">
+    <button className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-fg)] active:bg-[var(--c-fill)] [&_svg]:h-5 [&_svg]:w-5">
       {children}
     </button>
   );
@@ -92,11 +92,11 @@ export function MetricCard({
 }) {
   return (
     <div
-      className={`rounded-lg bg-white ring-1 ring-[#e5e8eb] ${compact ? "p-3" : "p-4"}`}
+      className={`rounded-lg bg-[var(--c-surface)] ring-1 ring-[var(--c-line)] ${compact ? "p-3" : "p-4"}`}
     >
-      <p className="text-xs font-bold text-[#6b7684]">{label}</p>
+      <p className="text-xs font-bold text-[var(--c-fg-3)]">{label}</p>
       <p
-        className={`mt-2 font-bold tracking-[-0.02em] ${valueClassName ?? "text-xl"} ${positive ? "text-[#f04452]" : "text-[#191f28]"}`}
+        className={`mt-2 font-bold tracking-[-0.02em] ${valueClassName ?? "text-xl"} ${positive ? "text-[var(--c-up)]" : "text-[var(--c-fg)]"}`}
       >
         {value}
       </p>
@@ -120,9 +120,9 @@ export function Allocation({
           className="h-2.5 w-2.5 rounded-full"
           style={{ backgroundColor: color }}
         />
-        <span className="text-sm font-bold text-[#4e5968]">{label}</span>
+        <span className="text-sm font-bold text-[var(--c-fg-2)]">{label}</span>
       </div>
-      <span className="text-sm font-semibold text-[#191f28]">{value}</span>
+      <span className="text-sm font-semibold text-[var(--c-fg)]">{value}</span>
     </div>
   );
 }
@@ -138,7 +138,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="text-lg font-bold tracking-[-0.02em] text-[#191f28]">
+      <h2 className="text-lg font-bold tracking-[-0.02em] text-[var(--c-fg)]">
         {title}
       </h2>
       {action && href ? (
@@ -159,7 +159,7 @@ export function SectionTitle({
 }) {
   return (
     <div className="mb-3 mt-7 flex items-center justify-between">
-      <h2 className="text-lg font-bold tracking-[-0.02em] text-[#191f28]">
+      <h2 className="text-lg font-bold tracking-[-0.02em] text-[var(--c-fg)]">
         {title}
       </h2>
       {action ? (
@@ -173,20 +173,20 @@ export function SectionTitle({
 // 한 줄씩 안정적으로 배치된다.
 export function MenuList({ items }: { items: Array<[IconComponent, string, string]> }) {
   return (
-    <div className="overflow-hidden rounded-lg bg-white ring-1 ring-[#e5e8eb]">
+    <div className="overflow-hidden rounded-lg bg-[var(--c-surface)] ring-1 ring-[var(--c-line)]">
       {items.map(([Icon, label, href], i) => (
         <Link
-          className={`flex items-center gap-3 px-4 py-3.5 transition active:bg-[#f7f8fa] ${
-            i > 0 ? "border-t border-[#f2f4f6]" : ""
+          className={`flex items-center gap-3 px-4 py-3.5 transition active:bg-[var(--c-fill)] ${
+            i > 0 ? "border-t border-[var(--c-fill)]" : ""
           }`}
           href={href}
           key={href}
         >
           <Icon className="h-5 w-5 shrink-0 text-[var(--brand)]" />
-          <span className="flex-1 text-[15px] font-medium text-[#191f28]">
+          <span className="flex-1 text-[15px] font-medium text-[var(--c-fg)]">
             {label}
           </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-[#c3c9d1]" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-[var(--c-fg-4)]" />
         </Link>
       ))}
     </div>
@@ -195,7 +195,7 @@ export function MenuList({ items }: { items: Array<[IconComponent, string, strin
 
 export function EmptyState({ text }: { text: string }) {
   return (
-    <p className="rounded-lg bg-white px-4 py-14 text-center text-sm text-[#6b7684]">
+    <p className="rounded-lg bg-[var(--c-surface)] px-4 py-14 text-center text-sm text-[var(--c-fg-3)]">
       {text}
     </p>
   );

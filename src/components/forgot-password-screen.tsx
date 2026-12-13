@@ -51,15 +51,15 @@ export function ForgotPasswordScreen() {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-[#f2f4f6] p-0 sm:p-4">
+    <main className="grid min-h-dvh place-items-center bg-[var(--c-fill)] p-0 sm:p-4">
       <div
-        className="relative flex h-dvh w-full max-w-md flex-col overflow-hidden bg-white sm:h-[840px] sm:rounded-lg sm:border sm:border-[#e5e8eb]"
+        className="relative flex h-dvh w-full max-w-md flex-col overflow-hidden bg-[var(--c-surface)] sm:h-[840px] sm:rounded-lg sm:border sm:border-[var(--c-line)]"
         data-testid="forgot-password-webview"
       >
         <div className="flex items-center px-4 pt-4">
           <Link
             aria-label="뒤로가기"
-            className="grid h-10 w-10 place-items-center rounded-full text-[#333d4b] active:scale-[0.98]"
+            className="grid h-10 w-10 place-items-center rounded-full text-[var(--c-fg)] active:scale-[0.98]"
             href="/login"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -68,13 +68,13 @@ export function ForgotPasswordScreen() {
 
         {sent ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <div className="grid h-14 w-14 place-items-center rounded-lg bg-[#eef4ff]">
+            <div className="grid h-14 w-14 place-items-center rounded-lg bg-[var(--c-fill)]">
               <Mail className="h-7 w-7 text-[var(--brand)]" />
             </div>
-            <h1 className="mt-4 text-[17px] font-bold text-[#191f28]">
+            <h1 className="mt-4 text-[17px] font-bold text-[var(--c-fg)]">
               이메일을 확인해주세요
             </h1>
-            <p className="mt-2 text-[13px] leading-6 text-[#6b7684]">
+            <p className="mt-2 text-[13px] leading-6 text-[var(--c-fg-3)]">
               {email} 주소로 가입된 계정이 있다면, 비밀번호 재설정 링크를
               보내드렸어요.
             </p>
@@ -87,22 +87,22 @@ export function ForgotPasswordScreen() {
           </div>
         ) : (
           <form className="flex flex-1 flex-col px-6 pb-8 pt-6" noValidate onSubmit={handleSubmit}>
-            <h1 className="text-[19px] font-bold tracking-tight text-[#191f28]">
+            <h1 className="text-[19px] font-bold tracking-tight text-[var(--c-fg)]">
               비밀번호 찾기
             </h1>
-            <p className="mt-1.5 text-xs leading-5 text-[#6b7684]">
+            <p className="mt-1.5 text-xs leading-5 text-[var(--c-fg-3)]">
               가입할 때 쓴 이메일 주소를 입력하시면, 비밀번호를 재설정할 수
               있는 링크를 보내드려요.
             </p>
 
             <div className="mt-7 space-y-[7px]">
-              <label className="text-[12.5px] font-bold text-[#6b7684]" htmlFor="forgot-email">
+              <label className="text-[12.5px] font-bold text-[var(--c-fg-3)]" htmlFor="forgot-email">
                 이메일
               </label>
               <div className="relative">
                 <input
                   autoComplete="email"
-                  className="h-[50px] w-full rounded-md border border-[#e5e8eb] bg-[#f9fafb] pl-4 pr-4 text-[14.5px] text-[#191f28] outline-none transition-colors placeholder:text-[#b0b8c1] focus:border-[var(--brand)] focus:bg-white focus:ring-1 focus:ring-[var(--brand)]"
+                  className="h-[50px] w-full rounded-md border border-[var(--c-line)] bg-[var(--c-fill)] pl-4 pr-4 text-[14.5px] text-[var(--c-fg)] outline-none transition-colors placeholder:text-[var(--c-fg-4)] focus:border-[var(--brand)] focus:bg-[var(--c-surface)] focus:ring-1 focus:ring-[var(--brand)]"
                   id="forgot-email"
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
@@ -130,7 +130,7 @@ export function ForgotPasswordScreen() {
         )}
 
         {toast ? (
-          <div className="absolute left-1/2 top-6 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-[#191f28] px-4 py-3 text-[13px] font-medium text-white">
+          <div className="absolute left-1/2 top-6 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-[var(--c-fg)] px-4 py-3 text-[13px] font-medium text-[var(--c-bg)]">
             <Info className="h-4 w-4 text-[var(--brand)]" />
             {toast}
           </div>

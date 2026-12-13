@@ -122,7 +122,7 @@ export function DeviceSessionsContent() {
 
   if (sessions === null) {
     return (
-      <p className="px-5 py-10 text-center text-sm font-medium text-[#6b7684]">
+      <p className="px-5 py-10 text-center text-sm font-medium text-[var(--c-fg-3)]">
         불러오는 중...
       </p>
     );
@@ -132,14 +132,14 @@ export function DeviceSessionsContent() {
 
   return (
     <section className="space-y-3 px-5 pb-8 pt-3 lg:max-w-[640px] lg:px-8">
-      <p className="text-xs font-medium leading-5 text-[#6b7684]">
+      <p className="text-xs font-medium leading-5 text-[var(--c-fg-3)]">
         지금 이 계정으로 로그인돼 있는 기기 목록이에요. 본인이 쓰지 않는
         기기가 있으면 로그아웃시킬 수 있어요.
       </p>
 
       {others.length > 0 ? (
         <button
-          className="w-full rounded-lg border border-[#f0999b] bg-white py-2.5 text-sm font-bold text-[#f04452] active:scale-[0.98] disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--c-danger-line)] bg-[var(--c-surface)] py-2.5 text-sm font-bold text-[var(--c-up)] active:scale-[0.98] disabled:opacity-50"
           disabled={busyKey === "__others__"}
           onClick={revokeOthers}
           type="button"
@@ -148,19 +148,19 @@ export function DeviceSessionsContent() {
         </button>
       ) : null}
 
-      <div className="overflow-hidden rounded-lg bg-white ring-1 ring-[#e5e8eb]">
+      <div className="overflow-hidden rounded-lg bg-[var(--c-surface)] ring-1 ring-[var(--c-line)]">
         {sessions.map((s, i) => {
           const isCurrent = s.token === currentToken;
           return (
             <div
               className={`flex items-center gap-3 px-4 py-3.5 ${
-                i > 0 ? "border-t border-[#f2f4f6]" : ""
+                i > 0 ? "border-t border-[var(--c-fill)]" : ""
               }`}
               key={s.id}
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <p className="truncate text-[15px] font-semibold text-[#191f28]">
+                  <p className="truncate text-[15px] font-semibold text-[var(--c-fg)]">
                     {describeDevice(s.userAgent)}
                   </p>
                   {isCurrent ? (
@@ -169,14 +169,14 @@ export function DeviceSessionsContent() {
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-0.5 text-[12px] font-medium text-[#6b7684]">
+                <p className="mt-0.5 text-[12px] font-medium text-[var(--c-fg-3)]">
                   {new Date(s.createdAt).toLocaleString("ko-KR")} 로그인
                   {describeIp(s.ipAddress) ? ` · ${describeIp(s.ipAddress)}` : ""}
                 </p>
               </div>
               {!isCurrent ? (
                 <button
-                  className="shrink-0 rounded-lg border border-[#e5e8eb] px-3 py-1.5 text-xs font-bold text-[#4e5968] active:scale-[0.97] disabled:opacity-50"
+                  className="shrink-0 rounded-lg border border-[var(--c-line)] px-3 py-1.5 text-xs font-bold text-[var(--c-fg-2)] active:scale-[0.97] disabled:opacity-50"
                   disabled={busyKey === s.token}
                   onClick={() => revoke(s.token)}
                   type="button"

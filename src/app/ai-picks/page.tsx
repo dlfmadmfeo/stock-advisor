@@ -29,14 +29,14 @@ export default async function AiPicksPage() {
           // 일반 계정은 "관리자만"이라는 내부 사정 대신 지금 쓸 수 없다는 사실과
           // 다음에 갈 곳(홈)을 알려줘요. 막다른 화면으로 두지 않기 위해서예요.
           <div className="py-16 text-center">
-            <h2 className="text-[17px] font-bold text-[#191f28]">
+            <h2 className="text-[17px] font-bold text-[var(--c-fg)]">
               아직 열리지 않은 기능이에요
             </h2>
-            <p className="mt-2 text-sm text-[#6b7684]">
+            <p className="mt-2 text-sm text-[var(--c-fg-3)]">
               AI 추천은 일부 계정에서만 쓸 수 있어요.
             </p>
             <Link
-              className="mt-6 inline-flex h-11 items-center rounded-md border border-[#d1d6db] px-5 text-[15px] font-semibold text-[#191f28] active:bg-[#f2f4f6]"
+              className="mt-6 inline-flex h-11 items-center rounded-md border border-[var(--c-line-strong)] px-5 text-[15px] font-semibold text-[var(--c-fg)] active:bg-[var(--c-fill)]"
               href="/notifications"
             >
               홈으로 가기

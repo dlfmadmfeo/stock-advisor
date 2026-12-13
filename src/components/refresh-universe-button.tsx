@@ -105,8 +105,8 @@ export function RefreshUniverseButton() {
       <button
         className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium ring-1 transition ${
           loading
-            ? "cursor-not-allowed bg-[#f2f4f6] text-[#6b7684] ring-[#e5e8eb]"
-            : "bg-white text-[#4e5968] ring-[#e5e8eb] hover:bg-[#f2f4f6]"
+            ? "cursor-not-allowed bg-[var(--c-fill)] text-[var(--c-fg-3)] ring-[var(--c-line)]"
+            : "bg-[var(--c-surface)] text-[var(--c-fg-2)] ring-[var(--c-line)] hover:bg-[var(--c-fill)]"
         }`}
         disabled={loading}
         onClick={handleClick}
@@ -117,8 +117,8 @@ export function RefreshUniverseButton() {
       </button>
       {message ? (
         <span
-          className={`absolute right-0 top-full z-10 mt-1 w-72 max-w-[calc(100vw-2rem)] whitespace-normal rounded bg-white p-1 text-[12px] font-semibold ${
-            state === "error" ? "text-[#ff5a5a]" : "text-[#0b7a5a]"
+          className={`absolute right-0 top-full z-10 mt-1 w-72 max-w-[calc(100vw-2rem)] whitespace-normal rounded bg-[var(--c-surface)] p-1 text-[12px] font-semibold ${
+            state === "error" ? "text-[var(--c-up)]" : "text-[var(--brand)]"
           }`}
         >
           {message}

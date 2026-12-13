@@ -115,11 +115,11 @@ function usePortfolioTotals() {
 // 업종명은 KIS가 주는 값을 그대로 쓰므로(예: "반도체와반도체장비") 고정 태그로
 // 색을 매칭하지 않고, 순서 기반 팔레트로 업종마다 구분되는 색을 준다.
 const CHART_PALETTE = [
-  "#3182f6",
+  "#5b9bff",
   "#ff7a00",
   "#00a878",
   "#8b5cf6",
-  "#f04452",
+  "#ff6b6b",
   "#0ea5e9",
   "#c2984f",
   "#6b7684",
@@ -164,23 +164,23 @@ function ScreenerCriteria() {
       <button
         aria-controls="screener-criteria"
         aria-expanded={open}
-        className="flex h-11 items-center gap-1 text-[13px] font-medium text-[#333d4b]"
+        className="flex h-11 items-center gap-1 text-[13px] font-medium text-[var(--c-fg)]"
         onClick={() => setOpen((v) => !v)}
         type="button"
       >
         {SCREENER_TOTAL_RULES}개 기준 보기
         <ChevronDown
-          className={`h-4 w-4 text-[#6b7684] transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 text-[var(--c-fg-3)] transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open ? (
         <ol
-          className="space-y-2 border-t border-[#e5e8eb] pt-3 text-[13px] leading-5 text-[#333d4b]"
+          className="space-y-2 border-t border-[var(--c-line)] pt-3 text-[13px] leading-5 text-[var(--c-fg)]"
           id="screener-criteria"
         >
           {SCREENER_RULE_LABELS.map((label, i) => (
             <li className="flex gap-2" key={label}>
-              <span className="w-4 shrink-0 tabular-nums text-[#6b7684]">{i + 1}</span>
+              <span className="w-4 shrink-0 tabular-nums text-[var(--c-fg-3)]">{i + 1}</span>
               <span className="break-keep">{label}</span>
             </li>
           ))}
@@ -206,15 +206,15 @@ export function NotificationsScreen() {
         {/* 문장 대신 숫자 자체를 크게 보여줍니다(장식 대신 숫자로 위계를 줌).
             "200종목 중 스크리너 통과"를 작은 라벨로 먼저 읽고 큰 숫자가 따라오는
             구조라 "111/200" 같은 약식 표기보다 뜻이 바로 읽혀요. */}
-        <div className="overflow-hidden rounded-lg bg-white p-5 ring-1 ring-[#e5e8eb]">
-          <p className="text-[13px] font-medium text-[#6b7684]">
+        <div className="pt-2">
+          <p className="text-[13px] font-medium text-[var(--c-fg-3)]">
             {stocks.length > 0
               ? `${stocks.length}종목 중 스크리너 통과`
               : "스크리너 결과를 불러오고 있어요"}
           </p>
           {stocks.length > 0 ? (
             <>
-              <p className="mt-1.5 text-[40px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#191f28]">
+              <p className="mt-1.5 text-[40px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[var(--c-fg)]">
                 {passed.length}
                 <span className="ml-1 text-[20px] font-semibold tracking-normal">
                   종목
@@ -223,7 +223,7 @@ export function NotificationsScreen() {
               {/* 통과 비율은 얇은 막대 하나로 보여준다. */}
               <div
                 aria-label={`전체 ${stocks.length}종목 중 ${passed.length}종목`}
-                className="mt-4 h-1.5 overflow-hidden rounded-[2px] bg-[#e5e8eb]"
+                className="mt-4 h-1.5 overflow-hidden rounded-[2px] bg-[var(--c-line)]"
                 role="img"
               >
                 <div
@@ -235,7 +235,7 @@ export function NotificationsScreen() {
               </div>
             </>
           ) : null}
-          <p className="mt-3 break-keep text-[13px] leading-5 text-[#6b7684]">
+          <p className="mt-3 break-keep text-[13px] leading-5 text-[var(--c-fg-3)]">
             공개 지표 {SCREENER_TOTAL_RULES}개 중 {SCREENER_PASS_THRESHOLD}개
             이상 충족한 종목이에요. 수익률 예측이 아니며, 종목을 누르면 충족한
             조건을 볼 수 있어요.
@@ -252,8 +252,12 @@ export function NotificationsScreen() {
           <RefreshUniverseButton />
         </div>
 
-        <div className="mt-3">
+        {/* 요약과 목록 사이 구분 띠(카드 대신 바탕 위에 평면으로 놓는 C 시안) */}
+        <div aria-hidden className="-mx-5 mt-4 h-2 bg-[var(--c-sep)] lg:mx-0 lg:rounded" />
+
+        <div className="mt-1">
           <PagedStockList
+            flat
             emptyText="조건을 충족하는 종목이 없어요."
             macdReboundOnly={macdReboundOnly}
             onMacdReboundChange={setMacdReboundOnly}
@@ -299,28 +303,28 @@ export function CategoryScreen() {
               <button
                 className={`relative rounded-lg border p-4 text-left transition active:scale-[0.98] ${
                   active
-                    ? "border-[#3182f6] bg-[#f2f7ff]"
-                    : "border-[#e5e8eb] bg-white"
+                    ? "border-[var(--brand)] bg-[var(--c-fill)]"
+                    : "border-[var(--c-line)] bg-[var(--c-surface)]"
                 }`}
                 key={label}
                 onClick={() => setSector(active ? "전체" : label)}
               >
                 {active ? (
-                  <span className="absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-[#3182f6] text-white">
+                  <span className="absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-[var(--brand)] text-white">
                     <Check className="h-4 w-4" />
                   </span>
                 ) : null}
                 <div
-                  className={`grid h-11 w-11 place-items-center rounded-full ${active ? "bg-white" : "bg-[#eaf1fd]"}`}
+                  className={`grid h-11 w-11 place-items-center rounded-full ${active ? "bg-[var(--c-surface)]" : "bg-[var(--c-fill)]"}`}
                 >
                   <Icon
-                    className={`h-6 w-6 ${active ? "text-[var(--brand)]" : "text-[#4e5968]"}`}
+                    className={`h-6 w-6 ${active ? "text-[var(--brand)]" : "text-[var(--c-fg-2)]"}`}
                   />
                 </div>
-                <p className="mt-4 text-base font-bold text-[#191f28]">
+                <p className="mt-4 text-base font-bold text-[var(--c-fg)]">
                   {label}
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#6b7684]">
+                <p className="mt-1 text-sm font-medium text-[var(--c-fg-3)]">
                   {count}개 종목
                 </p>
               </button>
@@ -332,12 +336,12 @@ export function CategoryScreen() {
         <div className="mt-3 grid gap-2 lg:grid-cols-2">
           {filters.map((filter) => (
             <button
-              className="flex h-12 w-full items-center justify-between rounded-md bg-white px-4 text-[15px] font-semibold text-[#333d4b] ring-1 ring-[#e5e8eb] opacity-60"
+              className="flex h-12 w-full items-center justify-between rounded-md bg-[var(--c-surface)] px-4 text-[15px] font-semibold text-[var(--c-fg)] ring-1 ring-[var(--c-line)] opacity-60"
               disabled
               key={filter}
             >
               {filter}
-              <span className="flex items-center gap-2 text-[#6b7684]">
+              <span className="flex items-center gap-2 text-[var(--c-fg-3)]">
                 전체 <ChevronDown className="h-4 w-4" />
               </span>
             </button>
@@ -345,7 +349,7 @@ export function CategoryScreen() {
         </div>
 
         <button
-          className="mt-6 h-13 w-full rounded-md bg-[#3182f6] text-base font-bold text-white shadow-[0_8px_20px_rgba(49,130,246,0.22)]"
+          className="mt-6 h-13 w-full rounded-md bg-[var(--brand)] text-base font-bold text-white shadow-[0_8px_20px_rgba(49,130,246,0.22)]"
           onClick={() => router.push("/search")}
         >
           결과 {resultCount}개 보기
@@ -397,10 +401,10 @@ export function AnalysisScreen() {
           />
         </div>
 
-        <div className="mt-4 rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb] lg:max-w-[620px]">
+        <div className="mt-4 rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)] lg:max-w-[620px]">
           <div>
-            <h2 className="text-lg font-bold text-[#191f28]">자산 배분</h2>
-            <p className="mt-1 text-sm font-semibold text-[#6b7684]">
+            <h2 className="text-lg font-bold text-[var(--c-fg)]">자산 배분</h2>
+            <p className="mt-1 text-sm font-semibold text-[var(--c-fg-3)]">
               예시 보유 종목 {HOLDINGS.length}개 기준
             </p>
           </div>
@@ -409,8 +413,8 @@ export function AnalysisScreen() {
               className="animate-donut-in grid h-28 w-28 shrink-0 origin-center place-items-center rounded-full"
               style={{ backgroundImage: donutStyle }}
             >
-              <div className="grid h-14 w-14 place-items-center rounded-full bg-white">
-                <span className="text-xs font-bold text-[#191f28]">100%</span>
+              <div className="grid h-14 w-14 place-items-center rounded-full bg-[var(--c-surface)]">
+                <span className="text-xs font-bold text-[var(--c-fg)]">100%</span>
               </div>
             </div>
             <div className="flex-1 space-y-3">
@@ -426,8 +430,8 @@ export function AnalysisScreen() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-          <h2 className="text-lg font-bold text-[#191f28]">보유 종목</h2>
+        <div className="mt-4 rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+          <h2 className="text-lg font-bold text-[var(--c-fg)]">보유 종목</h2>
           <div className="mt-3 space-y-2">
             {HOLDINGS.map((h) => {
               const s = byTicker[h.ticker];
@@ -437,13 +441,13 @@ export function AnalysisScreen() {
                 <Link
                   key={h.ticker}
                   href={`/stock/${h.ticker}`}
-                  className="flex items-center justify-between rounded-lg bg-[#f7f8fa] px-3 py-2.5"
+                  className="flex items-center justify-between rounded-lg bg-[var(--c-fill)] px-3 py-2.5"
                 >
-                  <span className="text-sm font-bold text-[#191f28]">
+                  <span className="text-sm font-bold text-[var(--c-fg)]">
                     {s.name} · {h.qty}주
                   </span>
                   <span
-                    className={`text-sm font-bold ${ret >= 0 ? "text-[#f04452]" : "text-[#1b64da]"}`}
+                    className={`text-sm font-bold ${ret >= 0 ? "text-[var(--c-up)]" : "text-[var(--c-down)]"}`}
                   >
                     {ret >= 0 ? "+" : ""}
                     {ret}%
@@ -452,7 +456,7 @@ export function AnalysisScreen() {
               );
             })}
           </div>
-          <p className="mt-3 text-[12px] font-medium leading-5 text-[#6b7684]">
+          <p className="mt-3 text-[12px] font-medium leading-5 text-[var(--c-fg-3)]">
             실제 계좌와 연동되어 있지 않은 예시 데이터예요. 변동성·최대낙폭 같은
             지표는 시계열 데이터가 없어 정확히 계산할 수 없어 표시하지 않았어요.
           </p>
@@ -463,7 +467,7 @@ export function AnalysisScreen() {
 }
 
 function buildDonutGradient(entries: [string, number][], total: number) {
-  if (!total || entries.length === 0) return "conic-gradient(#d1d6db 0 100%)";
+  if (!total || entries.length === 0) return "conic-gradient(#3d444d 0 100%)";
   let acc = 0;
   const stops = entries.map(([, value], i) => {
     const from = acc;
@@ -505,13 +509,13 @@ function HomeHeader() {
   const router = useRouter();
   return (
     <header className="flex h-14 items-center justify-between px-5 lg:px-8 lg:pt-6">
-      <h1 className="text-lg font-bold tracking-[-0.01em] text-[#191f28]">
+      <h1 className="text-lg font-bold tracking-[-0.01em] text-[var(--c-fg)]">
         주식 어드바이저
       </h1>
       <div className="-mr-2.5 flex items-center">
         <button
           aria-label="종목 검색"
-          className="grid h-11 w-11 place-items-center rounded-md text-[#333d4b] active:bg-[#f2f4f6]"
+          className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-fg)] active:bg-[var(--c-fill)]"
           onClick={() => router.push("/search")}
           type="button"
         >
@@ -533,20 +537,20 @@ function HomeWatchlistLink() {
 
   return (
     <Link
-      className="-mx-5 -mb-5 mt-4 flex h-12 items-center justify-between gap-3 border-t border-[#eef0f2] px-5 text-[14px] active:bg-[#f7f8fa]"
+      className="mt-3 flex h-12 items-center justify-between gap-3 border-t border-[var(--c-line)] text-[14px] active:bg-[var(--c-fill)]"
       href={loggedIn ? "/watchlist" : "/login"}
     >
-      <span className="font-semibold text-[#191f28]">
+      <span className="font-semibold text-[var(--c-fg)]">
         {loggedIn ? `관심종목 ${watchlistCount}개` : "로그인하고 관심종목 알림 받기"}
       </span>
-      <ChevronRight className="h-5 w-5 shrink-0 text-[#6b7684]" />
+      <ChevronRight className="h-5 w-5 shrink-0 text-[var(--c-fg-3)]" />
     </Link>
   );
 }
 
 function QuickActions() {
   return (
-    <section className="grid grid-cols-4 gap-1.5 rounded-lg bg-white p-3 ring-1 ring-[#e5e8eb] lg:grid-cols-2 lg:gap-2">
+    <section className="grid grid-cols-4 gap-1.5 rounded-lg bg-[var(--c-surface)] p-3 ring-1 ring-[var(--c-line)] lg:grid-cols-2 lg:gap-2">
       {[
         [AreaChart, "자산", "/analysis"],
         [Star, "추천", "/category"],
@@ -555,14 +559,14 @@ function QuickActions() {
         const TypedIcon = Icon as IconComponent;
         return (
           <Link
-            className="flex flex-col items-center justify-center rounded-lg px-3 py-3 text-center active:scale-[0.98] lg:h-24 lg:justify-center lg:gap-1.5 lg:hover:bg-[#f7f8fa]"
+            className="flex flex-col items-center justify-center rounded-lg px-3 py-3 text-center active:scale-[0.98] lg:h-24 lg:justify-center lg:gap-1.5 lg:hover:bg-[var(--c-fill)]"
             href={href as string}
             key={label as string}
           >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#eaf1fd] lg:h-10 lg:w-10">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--c-fill)] lg:h-10 lg:w-10">
               <TypedIcon className="h-[18px] w-[18px] text-[var(--brand)]" />
             </span>
-            <p className="mt-2 text-sm font-semibold text-[#333d4b] lg:mt-0">
+            <p className="mt-2 text-sm font-semibold text-[var(--c-fg)] lg:mt-0">
               {label as string}
             </p>
           </Link>
@@ -581,9 +585,9 @@ function QuickActions() {
 // 컴포넌트를 클라이언트 컴포넌트의 children으로 전달" 패턴).
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-dvh bg-[#e9edf2] text-[#191f28]">
+    <main className="min-h-dvh bg-[var(--c-bg)] text-[var(--c-fg)]">
       <div
-        className="relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-[#f2f4f8] sm:h-[812px] sm:rounded-[24px] sm:border sm:border-[#d1d6db] lg:h-dvh lg:max-w-none lg:flex-row lg:rounded-none lg:border-0 lg:shadow-none"
+        className="relative mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-[var(--c-bg)] sm:h-[812px] sm:rounded-[24px] sm:border sm:border-[var(--c-line-strong)] lg:h-dvh lg:max-w-none lg:flex-row lg:rounded-none lg:border-0 lg:shadow-none"
         data-testid="app-webview"
       >
         <DesktopSidebar />
@@ -609,6 +613,7 @@ function PagedStockList({
   q,
   emptyText,
   stickyTop = "top-0",
+  flat = false,
 }: {
   screenerOnly?: boolean;
   macdReboundOnly?: boolean;
@@ -620,7 +625,12 @@ function PagedStockList({
   // 정렬 탭이 스크롤해도 화면 위에 붙어 있도록 하는 top 위치(Tailwind 클래스).
   // 위에 고정 상단바가 있는 화면(검색)은 그 높이만큼 "top-14"를 넘겨요.
   stickyTop?: "top-0" | "top-14";
+  // 카드 틀 없이 화면 바탕에 바로 놓는 모양(홈 전용).
+  flat?: boolean;
 }) {
+  const listBox = flat
+    ? ""
+    : "rounded-lg bg-[var(--c-surface)] px-4 ring-1 ring-[var(--c-line)]";
   // 기본 정렬은 시가총액 내림차순(서버의 "정렬 안 함" 순서와 같음). 예전엔
   // null(기본 순서)일 때 어떤 탭도 선택 표시가 안 돼서 지금 무슨 순서인지
   // 알 수 없었어요. 이제 항상 탭 하나가 선택돼 있고, 같은 탭을 다시 누르면
@@ -693,13 +703,13 @@ function PagedStockList({
   const showCount = total > 0 && (!onMacdReboundChange || !!macdReboundOnly);
   const filterRow = (
     <div className="flex h-11 items-center justify-between">
-      <p className="text-[13px] text-[#6b7684]">
+      <p className="text-[13px] text-[var(--c-fg-3)]">
         {showCount ? `${total}종목` : ""}
       </p>
       {onMacdReboundChange ? (
         <button
           aria-checked={!!macdReboundOnly}
-          className="flex h-11 items-center gap-2 text-[13px] text-[#333d4b]"
+          className="flex h-11 items-center gap-2 text-[13px] text-[var(--c-fg)]"
           onClick={() => onMacdReboundChange(!macdReboundOnly)}
           role="switch"
           type="button"
@@ -707,7 +717,7 @@ function PagedStockList({
           MACD 반등 기대
           <span
             className={`relative h-5 w-9 rounded-full transition-colors ${
-              macdReboundOnly ? "bg-[var(--brand)]" : "bg-[#8b95a1]"
+              macdReboundOnly ? "bg-[var(--brand)]" : "bg-[var(--c-fg-4)]"
             }`}
           >
             <span
@@ -723,7 +733,7 @@ function PagedStockList({
   const sortRow = (
     <div
       aria-label="정렬 기준"
-      className={`sticky ${stickyTop} z-10 flex items-center overflow-x-auto border-b border-[#eef0f2] bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+      className={`sticky ${stickyTop} z-10 flex items-center overflow-x-auto border-b border-[var(--c-line)] ${flat ? "bg-[var(--c-bg)]" : "bg-[var(--c-surface)]"} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       role="group"
     >
       {UNIVERSE_SORT_FIELDS.map((field) => {
@@ -734,8 +744,8 @@ function PagedStockList({
             aria-pressed={active}
             className={`-mb-px flex h-11 shrink-0 items-center gap-1 border-b-2 px-2 text-[14px] first:pl-0 ${
               active
-                ? "border-[#191f28] font-semibold text-[#191f28]"
-                : "border-transparent text-[#6b7684]"
+                ? "border-[var(--c-fg)] font-semibold text-[var(--c-fg)]"
+                : "border-transparent text-[var(--c-fg-3)]"
             }`}
             key={field.value}
             onClick={() => handleSortClick(field.value, field.naturalDirection)}
@@ -764,7 +774,7 @@ function PagedStockList({
 
   if (isLoading) {
     return (
-      <div className="rounded-lg bg-white px-4 ring-1 ring-[#e5e8eb]">
+      <div className={listBox}>
         {sortTabs}
         {Array.from({ length: 5 }).map((_, i) => (
           <StockRowSkeleton key={i} />
@@ -774,7 +784,7 @@ function PagedStockList({
   }
   if (error) {
     return (
-      <div className="rounded-lg bg-white px-4 ring-1 ring-[#e5e8eb]">
+      <div className={listBox}>
         {sortTabs}
         <EmptyState text="종목을 불러오지 못했어요." />
       </div>
@@ -782,7 +792,7 @@ function PagedStockList({
   }
   if (!stocks.length) {
     return (
-      <div className="rounded-lg bg-white px-4 ring-1 ring-[#e5e8eb]">
+      <div className={listBox}>
         {sortTabs}
         <EmptyState text={emptyText} />
       </div>
@@ -790,7 +800,7 @@ function PagedStockList({
   }
 
   return (
-    <div className="rounded-lg bg-white px-4 ring-1 ring-[#e5e8eb]">
+    <div className={listBox}>
       {sortTabs}
       {stocks.map((s) => (
         <StockRow
@@ -805,7 +815,7 @@ function PagedStockList({
         <LoadingSpinnerRow text="" />
       ) : hasNextPage ? (
         <button
-          className="flex h-14 w-full items-center justify-center text-[14px] font-semibold text-[var(--brand)] active:bg-[#f7f8fa]"
+          className="flex h-14 w-full items-center justify-center text-[14px] font-semibold text-[var(--brand)] active:bg-[var(--c-fill)]"
           onClick={() => fetchNextPage()}
           type="button"
         >
@@ -818,10 +828,10 @@ function PagedStockList({
 
 function LoadingSpinnerRow({ text }: { text: string }) {
   return (
-    <div className="flex items-center justify-center gap-2 border-b border-[#eef0f2] py-6">
-      <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#e5e8eb] border-t-[var(--brand)]" />
+    <div className="flex items-center justify-center gap-2 border-b border-[var(--c-line)] py-6">
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--c-line)] border-t-[var(--brand)]" />
       {text ? (
-        <span className="text-xs font-medium text-[#6b7684]">{text}</span>
+        <span className="text-xs font-medium text-[var(--c-fg-3)]">{text}</span>
       ) : null}
     </div>
   );
@@ -831,14 +841,14 @@ function LoadingSpinnerRow({ text }: { text: string }) {
 // 채워서 로딩이 끝나고 실제 StockRow로 바뀔 때 레이아웃이 덜 튀게 합니다.
 function StockRowSkeleton() {
   return (
-    <div className="flex items-center justify-between border-b border-[#eef0f2] py-4">
+    <div className="flex items-center justify-between border-b border-[var(--c-line)] py-4">
       <div className="space-y-2.5">
-        <div className="h-4 w-28 animate-pulse rounded bg-[#eef0f2]" />
-        <div className="h-3 w-40 animate-pulse rounded bg-[#f2f4f6]" />
+        <div className="h-4 w-28 animate-pulse rounded bg-[var(--c-line)]" />
+        <div className="h-3 w-40 animate-pulse rounded bg-[var(--c-fill)]" />
       </div>
       <div className="space-y-2.5">
-        <div className="ml-auto h-4 w-16 animate-pulse rounded bg-[#eef0f2]" />
-        <div className="ml-auto h-3 w-10 animate-pulse rounded bg-[#f2f4f6]" />
+        <div className="ml-auto h-4 w-16 animate-pulse rounded bg-[var(--c-line)]" />
+        <div className="ml-auto h-3 w-10 animate-pulse rounded bg-[var(--c-fill)]" />
       </div>
     </div>
   );
@@ -846,7 +856,7 @@ function StockRowSkeleton() {
 
 function DisclaimerBar() {
   return (
-    <div className="bg-[#fff4e8] px-5 py-2 text-center text-[12px] font-semibold leading-4 text-[#9a5b00] lg:px-8">
+    <div className="bg-[var(--c-warn-bg)] px-5 py-2 text-center text-[12px] font-semibold leading-4 text-[var(--c-warn)] lg:px-8">
       투자 자문 아님 · &quot;스크리너 통과&quot;는 공개 지표 4개를 기계적으로
       적용한 결과이며 매수·매도 추천이 아니에요
     </div>
@@ -857,9 +867,9 @@ function DesktopSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-[236px] shrink-0 border-r border-[#e5e8eb] bg-white px-4 py-5 lg:flex lg:flex-col">
+    <aside className="hidden w-[236px] shrink-0 border-r border-[var(--c-line)] bg-[var(--c-surface)] px-4 py-5 lg:flex lg:flex-col">
       <Link className="px-2" href="/notifications">
-        <p className="text-xl font-bold tracking-[-0.02em] text-[#191f28]">
+        <p className="text-xl font-bold tracking-[-0.02em] text-[var(--c-fg)]">
           주식 어드바이저
         </p>
       </Link>
@@ -871,8 +881,8 @@ function DesktopSidebar() {
             <Link
               className={`flex h-11 items-center gap-3 rounded-md px-3 text-sm ${
                 active
-                  ? "bg-[#f2f4f6] font-semibold text-[#191f28]"
-                  : "font-medium text-[#4e5968] hover:bg-[#f7f8fa]"
+                  ? "bg-[var(--c-fill)] font-semibold text-[var(--c-fg)]"
+                  : "font-medium text-[var(--c-fg-2)] hover:bg-[var(--c-fill)]"
               }`}
               href={item.href}
               key={item.label}
@@ -893,10 +903,10 @@ function DesktopSidebar() {
 function HeaderText({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div>
-      <h1 className="text-[23px] font-bold tracking-[-0.03em] text-[#191f28]">
+      <h1 className="text-[23px] font-bold tracking-[-0.03em] text-[var(--c-fg)]">
         {title}
       </h1>
-      <p className="mt-1 text-sm font-semibold leading-5 text-[#6b7684]">
+      <p className="mt-1 text-sm font-semibold leading-5 text-[var(--c-fg-3)]">
         {subtitle}
       </p>
     </div>
@@ -909,7 +919,7 @@ function HeaderText({ title, subtitle }: { title: string; subtitle: string }) {
 function ScoreMeter({ pass, score }: { pass: boolean; score: number }) {
   const full = score >= SCREENER_TOTAL_RULES;
   const fill = !pass
-    ? "bg-[#b8c0ca]"
+    ? "bg-[var(--c-fg-4)]"
     : full
       ? "bg-[var(--brand-fill)]"
       : "bg-[var(--brand-fill-soft)]";
@@ -917,7 +927,7 @@ function ScoreMeter({ pass, score }: { pass: boolean; score: number }) {
     <span aria-hidden="true" className="flex gap-0.5">
       {Array.from({ length: SCREENER_TOTAL_RULES }).map((_, i) => (
         <span
-          className={`h-1.5 w-3.5 rounded-[2px] ${i < score ? fill : "bg-[#e5e8eb]"}`}
+          className={`h-1.5 w-3.5 rounded-[2px] ${i < score ? fill : "bg-[var(--c-line)]"}`}
           key={i}
         />
       ))}
@@ -938,7 +948,7 @@ function ChangeRate({ chg }: { chg: number }) {
   return (
     <p
       className={`mt-0.5 text-[13px] font-medium tabular-nums ${
-        tone === "up" ? "text-[#e03131]" : tone === "down" ? "text-[#1b64da]" : "text-[#6b7684]"
+        tone === "up" ? "text-[var(--c-up)]" : tone === "down" ? "text-[var(--c-down)]" : "text-[var(--c-fg-3)]"
       }`}
     >
       {tone === "up" ? "+" : tone === "down" ? "-" : ""}
@@ -968,24 +978,24 @@ const StockRow = memo(function StockRow({
   return (
     <Link
       href={`/stock/${stock.ticker}`}
-      className="flex items-center justify-between gap-3 border-b border-[#eef0f2] py-4 active:bg-[#f7f8fa]"
+      className="flex items-center justify-between gap-3 border-b border-[var(--c-line)] py-4 active:bg-[var(--c-fill)]"
     >
       <div className="min-w-0">
         <div className="flex items-center gap-1.5">
-          <h3 className="truncate text-[16px] font-semibold leading-6 text-[#191f28]">
+          <h3 className="truncate text-[16px] font-semibold leading-6 text-[var(--c-fg)]">
             {stock.name}
           </h3>
           <WatchlistHeartIndicator ticker={stock.ticker} />
         </div>
-        <p className="mt-0.5 truncate text-[13px] text-[#6b7684]">
+        <p className="mt-0.5 truncate text-[13px] text-[var(--c-fg-3)]">
           {stock.sector} · {stock.ticker}
         </p>
         {/* 스크리너 점수는 글자만 있으면 한눈에 안 읽혀서 칸 막대로 보여줘요.
             통과(기준 이상)는 파랑, 미달은 회색이라 색이 곧 정보입니다. */}
-        <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[#6b7684]">
+        <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[var(--c-fg-3)]">
           <ScoreMeter pass={pass} score={score} />
           <span className="sr-only">스크리너</span>
-          <span className={pass ? "font-semibold text-[#191f28]" : undefined}>
+          <span className={pass ? "font-semibold text-[var(--c-fg)]" : undefined}>
             {score}/{SCREENER_TOTAL_RULES}
           </span>
           <span className="truncate">
@@ -996,7 +1006,7 @@ const StockRow = memo(function StockRow({
         </p>
       </div>
       <div className="shrink-0 text-right">
-        <p className="text-[17px] font-bold tabular-nums tracking-[-0.01em] text-[#191f28]">
+        <p className="text-[17px] font-bold tabular-nums tracking-[-0.01em] text-[var(--c-fg)]">
           {formatKRW(stock.price)}
         </p>
         <ChangeRate chg={stock.chg} />
@@ -1029,7 +1039,7 @@ function WatchlistHeartIndicator({ ticker }: { ticker: string }) {
   return (
     <Heart
       aria-label="관심종목"
-      className="shrink-0 text-[#f04452]"
+      className="shrink-0 text-[var(--c-up)]"
       fill="currentColor"
       role="img"
       size={13}
@@ -1048,13 +1058,13 @@ function BottomNav() {
   // navTabs의 추천/자산 주석을 풀면 여기도 grid-cols-6으로 같이 맞춰야
   // 칸이 안 남아요. 배경은 블러 없이 불투명 흰색 + 위쪽 1px 선입니다.
   return (
-    <nav className="absolute bottom-0 left-0 z-30 grid h-[68px] w-full grid-cols-4 border-t border-[#e5e8eb] bg-white lg:hidden">
+    <nav className="absolute bottom-0 left-0 z-30 grid h-[68px] w-full grid-cols-4 border-t border-[var(--c-line)] bg-[var(--c-surface)] lg:hidden">
       {navTabs.map((item) => {
         const active = pathname === item.href;
         return (
           <Link
             className={`flex flex-col items-center justify-center gap-1 text-[12px] ${
-              active ? "font-semibold text-[var(--brand)]" : "font-medium text-[#6b7684]"
+              active ? "font-semibold text-[var(--brand)]" : "font-medium text-[var(--c-fg-3)]"
             }`}
             href={item.href}
             key={item.label}
@@ -1067,7 +1077,7 @@ function BottomNav() {
                 합니다. Star/Heart처럼 path가 1개뿐인 아이콘은 그 path가
                 곧 마지막 path라 그대로 채워집니다. */}
             <item.icon
-              className={`h-5 w-5 [&>path:not(:last-child)]:stroke-[#6b7684] ${
+              className={`h-5 w-5 [&>path:not(:last-child)]:stroke-[var(--c-fg-3)] ${
                 active ? "[&>path:last-child]:fill-[var(--brand)]" : ""
               }`}
             />
@@ -1085,9 +1095,9 @@ function BottomNav() {
 // 매매 판단에는 사용하지 않는다.
 // ---------------------------------------------------------------------------
 const SENTIMENT_STYLE: Record<NewsArticle["sentiment"], string> = {
-  positive: "font-semibold text-[#e03131]",
-  negative: "font-semibold text-[#1b64da]",
-  neutral: "text-[#6b7684]",
+  positive: "font-semibold text-[var(--c-up)]",
+  negative: "font-semibold text-[var(--c-down)]",
+  neutral: "text-[var(--c-fg-3)]",
 };
 
 // 상세 화면의 보기 전환(뉴스 정렬, 차트/테이블, 기간)에 공통으로 쓰는 분할 컨트롤.
@@ -1105,7 +1115,7 @@ function Segmented<T extends string>({
   return (
     <div
       aria-label={label}
-      className="inline-flex rounded-md bg-[#f2f4f6] p-0.5"
+      className="inline-flex rounded-md bg-[var(--c-fill)] p-0.5"
       role="group"
     >
       {options.map((opt) => (
@@ -1113,8 +1123,8 @@ function Segmented<T extends string>({
           aria-pressed={value === opt.key}
           className={`h-8 rounded-[4px] px-3 text-[13px] ${
             value === opt.key
-              ? "bg-white font-semibold text-[#191f28] ring-1 ring-[#e5e8eb]"
-              : "font-medium text-[#6b7684]"
+              ? "bg-[var(--c-surface)] font-semibold text-[var(--c-fg)] ring-1 ring-[var(--c-line)]"
+              : "font-medium text-[var(--c-fg-3)]"
           }`}
           key={opt.key}
           onClick={() => onChange(opt.key)}
@@ -1138,14 +1148,14 @@ function KeyValueList({
 }) {
   return (
     <dl
-      className={`divide-y divide-[#eef0f2] ${
-        bare ? "" : "rounded-lg bg-white px-4 ring-1 ring-[#e5e8eb]"
+      className={`divide-y divide-[var(--c-line)] ${
+        bare ? "" : "rounded-lg bg-[var(--c-surface)] px-4 ring-1 ring-[var(--c-line)]"
       }`}
     >
       {items.map(([k, v]) => (
         <div className="flex items-center justify-between gap-4 py-3" key={k}>
-          <dt className="text-[14px] text-[#6b7684]">{k}</dt>
-          <dd className="text-[15px] font-semibold tabular-nums text-[#191f28]">
+          <dt className="text-[14px] text-[var(--c-fg-3)]">{k}</dt>
+          <dd className="text-[15px] font-semibold tabular-nums text-[var(--c-fg)]">
             {v}
           </dd>
         </div>
@@ -1209,9 +1219,9 @@ function sortNewsArticles(
 // 덜 튀어 보여요.
 function StockNewsCardSkeleton() {
   return (
-    <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-      <h2 className="text-base font-bold text-[#191f28]">관련 뉴스</h2>
-      <p className="mt-3 text-[13px] text-[#6b7684]">불러오는 중...</p>
+    <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+      <h2 className="text-base font-bold text-[var(--c-fg)]">관련 뉴스</h2>
+      <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">불러오는 중...</p>
     </div>
   );
 }
@@ -1230,9 +1240,9 @@ function StockNewsCard({ name }: { name: string }) {
   );
 
   return (
-    <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
+    <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-[#191f28]">관련 뉴스</h2>
+        <h2 className="text-base font-bold text-[var(--c-fg)]">관련 뉴스</h2>
         {articles.length > 0 ? (
           <Segmented
             label="뉴스 정렬"
@@ -1243,7 +1253,7 @@ function StockNewsCard({ name }: { name: string }) {
         ) : null}
       </div>
       {articles.length === 0 ? (
-        <p className="mt-3 text-[13px] text-[#6b7684]">
+        <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">
           최근 관련 뉴스가 없어요.
         </p>
       ) : (
@@ -1256,7 +1266,7 @@ function StockNewsCard({ name }: { name: string }) {
                 rel="noreferrer"
                 target="_blank"
               >
-                <p className="text-[12px] text-[#6b7684]">
+                <p className="text-[12px] text-[var(--c-fg-3)]">
                   <span className={SENTIMENT_STYLE[a.sentiment]}>
                     {SENTIMENT_LABEL[a.sentiment]}
                   </span>
@@ -1265,7 +1275,7 @@ function StockNewsCard({ name }: { name: string }) {
                   {" · "}
                   {formatNewsDate(a.pubDate)}
                 </p>
-                <p className="mt-1 line-clamp-2 text-[14px] font-semibold leading-5 text-[#191f28]">
+                <p className="mt-1 line-clamp-2 text-[14px] font-semibold leading-5 text-[var(--c-fg)]">
                   {a.title}
                 </p>
               </a>
@@ -1302,7 +1312,7 @@ function PriceLineChart({ bars }: { bars: DailyBar[] }) {
   const gradientId = "price-fill-gradient";
   // 한국 시세 색 관례: 기간 시작 대비 올랐으면 빨강, 내렸으면 파랑.
   const rising = closes.length < 2 || closes[closes.length - 1] >= closes[0];
-  const lineColor = rising ? "#f04452" : "#3182f6";
+  const lineColor = rising ? "#ff6b6b" : "#5b9bff";
 
   return (
     <svg
@@ -1352,7 +1362,7 @@ function VolumeChart({ bars }: { bars: DailyBar[] }) {
         const up = i === 0 || b.close >= bars[i - 1].close;
         return (
           <rect
-            fill={up ? "#f04452" : "#3182f6"}
+            fill={up ? "#ff6b6b" : "#5b9bff"}
             fillOpacity={0.55}
             height={barHeight}
             key={b.date}
@@ -1393,13 +1403,13 @@ function MacdChart({ points }: { points: MacdPoint[] }) {
       preserveAspectRatio="none"
       viewBox={`0 0 ${width} ${height}`}
     >
-      <line stroke="#e5e8eb" strokeWidth={1} x1={padX} x2={width - padX} y1={yMid} y2={yMid} />
+      <line stroke="#2e343c" strokeWidth={1} x1={padX} x2={width - padX} y1={yMid} y2={yMid} />
       {points.map((p, i) => {
         const y = yAt(p.histogram);
         const barHeight = Math.abs(y - yMid);
         return (
           <rect
-            fill={p.histogram >= 0 ? "#f04452" : "#3182f6"}
+            fill={p.histogram >= 0 ? "#ff6b6b" : "#5b9bff"}
             height={barHeight}
             key={p.date}
             width={barWidth}
@@ -1411,7 +1421,7 @@ function MacdChart({ points }: { points: MacdPoint[] }) {
       <path
         d={pathFor((p) => p.macd)}
         fill="none"
-        stroke="#3182f6"
+        stroke="#5b9bff"
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={2}
@@ -1419,7 +1429,7 @@ function MacdChart({ points }: { points: MacdPoint[] }) {
       <path
         d={pathFor((p) => p.signal)}
         fill="none"
-        stroke="#a16207"
+        stroke="#f0a43a"
         strokeDasharray="4 3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -1434,7 +1444,7 @@ const CHARTS_DISPLAY_DAYS = 60;
 // MACD 설명 문구(고정 텍스트). 데이터 로딩 전 스켈레톤과 로딩 후 카드가 같이 씁니다.
 function MacdExplainer() {
   return (
-    <p className="mt-3 border-t border-[#f2f4f6] pt-3 text-[12px] leading-5 text-[#6b7684]">
+    <p className="mt-3 border-t border-[var(--c-fill)] pt-3 text-[12px] leading-5 text-[var(--c-fg-3)]">
       단기(12일)·장기(26일) 지수이동평균의 차이(MACD선)와 그 9일
       이동평균(시그널선)이에요. MACD선이 시그널선을 위로 뚫으면 흔히
       "골든크로스", 아래로 뚫으면 "데드크로스"라고 부르지만, 이 화면은
@@ -1449,21 +1459,21 @@ function StockChartsCardSkeleton() {
   return (
     <>
       <div
-        className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]"
+        className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]"
         style={{ minHeight: 258 }}
       >
-        <h2 className="text-base font-bold text-[#191f28]">주가</h2>
-        <p className="mt-3 text-[13px] text-[#6b7684]">불러오는 중...</p>
+        <h2 className="text-base font-bold text-[var(--c-fg)]">주가</h2>
+        <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">불러오는 중...</p>
       </div>
       <div
-        className="flex flex-col rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]"
+        className="flex flex-col rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]"
         style={{ minHeight: 285 }}
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-[#191f28]">MACD</h2>
-          <span className="text-[12px] font-semibold text-[#6b7684]">12·26·9</span>
+          <h2 className="text-base font-bold text-[var(--c-fg)]">MACD</h2>
+          <span className="text-[12px] font-semibold text-[var(--c-fg-3)]">12·26·9</span>
         </div>
-        <p className="mt-3 text-[13px] text-[#6b7684]">불러오는 중...</p>
+        <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">불러오는 중...</p>
         {/* 설명 문단은 데이터와 상관없는 고정 문구라 스켈레톤에도 넣어서 첫 HTML에
             포함시킵니다. 데이터가 도착한 뒤에야 나타나면, 이 문단이 첫 화면에서
             가장 큰 텍스트라 LCP가 데이터 도착 시점(약 3초)으로 밀렸어요. */}
@@ -1484,50 +1494,50 @@ function StockChartsCard({ ticker }: { ticker: string }) {
 
   return (
     <>
-      <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
+      <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-[#191f28]">주가</h2>
-          <span className="text-[12px] font-semibold text-[#6b7684]">
+          <h2 className="text-base font-bold text-[var(--c-fg)]">주가</h2>
+          <span className="text-[12px] font-semibold text-[var(--c-fg-3)]">
             최근 {displayBars.length}거래일
           </span>
         </div>
         {displayBars.length < 2 ? (
-          <p className="mt-3 text-[13px] text-[#6b7684]">데이터가 부족해요.</p>
+          <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">데이터가 부족해요.</p>
         ) : (
           <>
             <PriceLineChart bars={displayBars} />
-            <p className="mt-3 text-[12px] font-semibold text-[#6b7684]">거래량</p>
+            <p className="mt-3 text-[12px] font-semibold text-[var(--c-fg-3)]">거래량</p>
             <VolumeChart bars={displayBars} />
           </>
         )}
       </div>
 
-      <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
+      <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-[#191f28]">MACD</h2>
+            <h2 className="text-base font-bold text-[var(--c-fg)]">MACD</h2>
             {macdRebound ? <MacdReboundBadge /> : null}
           </div>
-          <span className="text-[12px] font-semibold text-[#6b7684]">12·26·9</span>
+          <span className="text-[12px] font-semibold text-[var(--c-fg-3)]">12·26·9</span>
         </div>
         {displayMacd.length < 2 ? (
-          <p className="mt-3 text-[13px] text-[#6b7684]">
+          <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">
             데이터가 부족해요. (MACD는 최소 35거래일치 데이터가 필요해요)
           </p>
         ) : (
           <>
             <MacdChart points={displayMacd} />
             <div className="mt-2 flex flex-wrap gap-3">
-              <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#4e5968]">
-                <span className="h-2 w-2 rounded-full" style={{ background: "#3182f6" }} />
+              <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--c-fg-2)]">
+                <span className="h-2 w-2 rounded-full" style={{ background: "#5b9bff" }} />
                 MACD선
               </span>
-              <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#4e5968]">
-                <span className="h-2 w-2 rounded-full" style={{ background: "#a16207" }} />
+              <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--c-fg-2)]">
+                <span className="h-2 w-2 rounded-full" style={{ background: "#f0a43a" }} />
                 시그널선
               </span>
-              <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#4e5968]">
-                <span className="h-2 w-2 rounded-full" style={{ background: "#f04452" }} />
+              <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--c-fg-2)]">
+                <span className="h-2 w-2 rounded-full" style={{ background: "#ff6b6b" }} />
                 모멘텀 +
               </span>
             </div>
@@ -1557,9 +1567,9 @@ function SectorPeersCard({ stock }: { stock: Stock }) {
   if (peers.length < 2) return null;
 
   return (
-    <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-      <h2 className="text-base font-bold text-[#191f28]">업종 내 비교</h2>
-      <p className="mt-1 text-[12px] font-medium text-[#6b7684]">
+    <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+      <h2 className="text-base font-bold text-[var(--c-fg)]">업종 내 비교</h2>
+      <p className="mt-1 text-[12px] font-medium text-[var(--c-fg-3)]">
         {stock.sector} 시가총액 상위 종목
       </p>
       <div className="mt-3 overflow-x-auto">
@@ -1567,7 +1577,7 @@ function SectorPeersCard({ stock }: { stock: Stock }) {
             옆으로 스크롤되지 않고 한 화면에 들어가게 했습니다. */}
         <table className="w-full text-[13px]">
           <thead>
-            <tr className="text-left text-[#6b7684]">
+            <tr className="text-left text-[var(--c-fg-3)]">
               <th className="py-2 font-medium">종목명</th>
               <th className="py-2 text-right font-medium">시가총액</th>
               <th className="py-2 text-right font-medium">PER</th>
@@ -1577,25 +1587,25 @@ function SectorPeersCard({ stock }: { stock: Stock }) {
           <tbody>
             {peers.map((p) => (
               <tr
-                className={`border-t border-[#eef0f2] ${
-                  p.ticker === stock.ticker ? "bg-[#f7f8fa]" : ""
+                className={`border-t border-[var(--c-line)] ${
+                  p.ticker === stock.ticker ? "bg-[var(--c-fill)]" : ""
                 }`}
                 key={p.ticker}
               >
                 <td
                   className={`max-w-[120px] truncate py-2.5 ${
                     p.ticker === stock.ticker
-                      ? "font-bold text-[#191f28]"
-                      : "font-medium text-[#191f28]"
+                      ? "font-bold text-[var(--c-fg)]"
+                      : "font-medium text-[var(--c-fg)]"
                   }`}
                 >
                   {p.name}
                 </td>
-                <td className="py-2.5 text-right tabular-nums text-[#4e5968]">{p.cap}</td>
-                <td className="py-2.5 text-right tabular-nums text-[#4e5968]">
+                <td className="py-2.5 text-right tabular-nums text-[var(--c-fg-2)]">{p.cap}</td>
+                <td className="py-2.5 text-right tabular-nums text-[var(--c-fg-2)]">
                   {p.per ? `${p.per}배` : "-"}
                 </td>
-                <td className="hidden py-2.5 text-right tabular-nums text-[#4e5968] sm:table-cell">
+                <td className="hidden py-2.5 text-right tabular-nums text-[var(--c-fg-2)] sm:table-cell">
                   {p.pbr ? `${p.pbr}배` : "-"}
                 </td>
               </tr>
@@ -1616,9 +1626,9 @@ const FINANCIALS_DISPLAY_YEARS = 5;
 
 function FinancialsCardSkeleton() {
   return (
-    <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-      <h2 className="text-base font-bold text-[#191f28]">재무 정보</h2>
-      <p className="mt-3 text-[13px] text-[#6b7684]">불러오는 중...</p>
+    <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+      <h2 className="text-base font-bold text-[var(--c-fg)]">재무 정보</h2>
+      <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">불러오는 중...</p>
     </div>
   );
 }
@@ -1632,11 +1642,11 @@ function FinancialsCard({ ticker }: { ticker: string }) {
   const latest = recent[recent.length - 1];
 
   return (
-    <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-      <h2 className="text-base font-bold text-[#191f28]">재무 정보</h2>
+    <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+      <h2 className="text-base font-bold text-[var(--c-fg)]">재무 정보</h2>
 
       {recent.length === 0 ? (
-        <p className="mt-3 break-keep text-[13px] leading-5 text-[#6b7684]">
+        <p className="mt-3 break-keep text-[13px] leading-5 text-[var(--c-fg-3)]">
           공시된 재무제표가 없어요. ETF나 신규 상장 종목은 재무 정보가 없을
           수 있어요.
         </p>
@@ -1645,7 +1655,7 @@ function FinancialsCard({ ticker }: { ticker: string }) {
           <div className="mt-3">
             <table className="w-full text-[13px] tabular-nums">
               <thead>
-                <tr className="text-left text-[#6b7684]">
+                <tr className="text-left text-[var(--c-fg-3)]">
                   <th className="py-1.5 font-semibold">결산연도</th>
                   <th className="py-1.5 text-right font-semibold">매출액</th>
                   <th className="py-1.5 text-right font-semibold">영업이익</th>
@@ -1654,19 +1664,19 @@ function FinancialsCard({ ticker }: { ticker: string }) {
               </thead>
               <tbody>
                 {[...recent].reverse().map((y) => (
-                  <tr className="border-t border-[#f2f4f6]" key={y.year}>
-                    <td className="py-1.5 font-semibold text-[#191f28]">
+                  <tr className="border-t border-[var(--c-fill)]" key={y.year}>
+                    <td className="py-1.5 font-semibold text-[var(--c-fg)]">
                       {y.year.slice(0, 4)}
                     </td>
-                    <td className="py-1.5 text-right text-[#4e5968]">
+                    <td className="py-1.5 text-right text-[var(--c-fg-2)]">
                       {y.revenue !== null ? formatMarketCapEok(y.revenue) : "-"}
                     </td>
-                    <td className="py-1.5 text-right text-[#4e5968]">
+                    <td className="py-1.5 text-right text-[var(--c-fg-2)]">
                       {y.operatingProfit !== null
                         ? formatMarketCapEok(y.operatingProfit)
                         : "-"}
                     </td>
-                    <td className="py-1.5 text-right text-[#4e5968]">
+                    <td className="py-1.5 text-right text-[var(--c-fg-2)]">
                       {y.netIncome !== null ? formatMarketCapEok(y.netIncome) : "-"}
                     </td>
                   </tr>
@@ -1676,7 +1686,7 @@ function FinancialsCard({ ticker }: { ticker: string }) {
           </div>
 
           {latest ? (
-            <div className="mt-4 border-t border-[#eef0f2]">
+            <div className="mt-4 border-t border-[var(--c-line)]">
               <KeyValueList
                 bare
                 items={[
@@ -1692,7 +1702,7 @@ function FinancialsCard({ ticker }: { ticker: string }) {
       )}
 
       {recent.length > 0 ? (
-        <p className="mt-3 border-t border-[#f2f4f6] pt-3 text-[12px] leading-5 text-[#6b7684]">
+        <p className="mt-3 border-t border-[var(--c-fill)] pt-3 text-[12px] leading-5 text-[var(--c-fg-3)]">
           금융감독원 전자공시(DART) 사업보고서의 연결재무제표 기준이에요. ROE는
           기말 자본으로, 영업이익률·부채비율은 공시 숫자로 직접 계산했고, 금융
           회사처럼 해당 항목이 없으면 &quot;-&quot;로 보여줘요. 완결된 결산연도까지만
@@ -1718,9 +1728,9 @@ const INVESTOR_SERIES: {
   color: string;
   value: (p: InvestorTrendPoint) => number;
 }[] = [
-  { label: "외국인", color: "#4f46e5", value: (p) => p.frgnNetAmount },
+  { label: "외국인", color: "#8b85ff", value: (p) => p.frgnNetAmount },
   { label: "기관", color: "#00a878", value: (p) => p.orgnNetAmount },
-  { label: "개인", color: "#c2410c", value: (p) => p.prsnNetAmount },
+  { label: "개인", color: "#f0a43a", value: (p) => p.prsnNetAmount },
 ];
 
 // 차트/테이블에 한 번에 너무 많은 점을 넣으면 안 보이니, 최근 이만큼만.
@@ -1728,9 +1738,9 @@ const INVESTOR_TREND_DISPLAY_LIMIT = 30;
 
 function InvestorTrendCardSkeleton() {
   return (
-    <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-      <h2 className="text-base font-bold text-[#191f28]">투자자 매매동향</h2>
-      <p className="mt-3 text-[13px] text-[#6b7684]">불러오는 중...</p>
+    <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+      <h2 className="text-base font-bold text-[var(--c-fg)]">투자자 매매동향</h2>
+      <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">불러오는 중...</p>
     </div>
   );
 }
@@ -1769,7 +1779,7 @@ function InvestorTrendChart({ points }: { points: InvestorTrendPoint[] }) {
       >
         {/* 0 기준선 — 이 위는 순매수(+), 아래는 순매도(-) */}
         <line
-          stroke="#e5e8eb"
+          stroke="#2e343c"
           strokeWidth={1}
           x1={padX}
           x2={width - padX}
@@ -1791,7 +1801,7 @@ function InvestorTrendChart({ points }: { points: InvestorTrendPoint[] }) {
       <div className="mt-2 flex flex-wrap gap-3">
         {INVESTOR_SERIES.map((s) => (
           <span
-            className="flex items-center gap-1.5 text-[12px] font-semibold text-[#4e5968]"
+            className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--c-fg-2)]"
             key={s.label}
           >
             <span
@@ -1803,7 +1813,7 @@ function InvestorTrendChart({ points }: { points: InvestorTrendPoint[] }) {
         ))}
       </div>
       {points.length > 0 ? (
-        <div className="mt-1 flex justify-between text-[10px] text-[#6b7684]">
+        <div className="mt-1 flex justify-between text-[10px] text-[var(--c-fg-3)]">
           <span>{points[0].label}</span>
           <span>{points[points.length - 1].label}</span>
         </div>
@@ -1817,7 +1827,7 @@ function InvestorTrendTable({ points }: { points: InvestorTrendPoint[] }) {
     <div className="mt-3 overflow-x-auto">
       <table className="w-full min-w-[420px] text-[12px]">
         <thead>
-          <tr className="text-left text-[#6b7684]">
+          <tr className="text-left text-[var(--c-fg-3)]">
             <th className="py-1.5 font-semibold">기간</th>
             <th className="py-1.5 text-right font-semibold">종가</th>
             {INVESTOR_SERIES.map((s) => (
@@ -1829,16 +1839,16 @@ function InvestorTrendTable({ points }: { points: InvestorTrendPoint[] }) {
         </thead>
         <tbody>
           {[...points].reverse().map((p) => (
-            <tr className="border-t border-[#f2f4f6]" key={p.key}>
-              <td className="py-1.5 font-semibold text-[#191f28]">{p.label}</td>
-              <td className="py-1.5 text-right text-[#4e5968]">
+            <tr className="border-t border-[var(--c-fill)]" key={p.key}>
+              <td className="py-1.5 font-semibold text-[var(--c-fg)]">{p.label}</td>
+              <td className="py-1.5 text-right text-[var(--c-fg-2)]">
                 {formatKRW(p.close)}
               </td>
               {INVESTOR_SERIES.map((s) => {
                 const v = s.value(p);
                 return (
                   <td
-                    className={`py-1.5 text-right font-semibold ${v >= 0 ? "text-[#f04452]" : "text-[#1b64da]"}`}
+                    className={`py-1.5 text-right font-semibold ${v >= 0 ? "text-[var(--c-up)]" : "text-[var(--c-down)]"}`}
                     key={s.label}
                   >
                     {formatNetAmountEok(v)}
@@ -1866,9 +1876,9 @@ function InvestorTrendCard({ ticker }: { ticker: string }) {
   );
 
   return (
-    <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
+    <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-[#191f28]">투자자 매매동향</h2>
+        <h2 className="text-base font-bold text-[var(--c-fg)]">투자자 매매동향</h2>
         <Segmented<InvestorViewMode>
           label="보기 방식"
           onChange={setViewMode}
@@ -1893,14 +1903,14 @@ function InvestorTrendCard({ ticker }: { ticker: string }) {
       </div>
 
       {points.length === 0 ? (
-        <p className="mt-3 text-[13px] text-[#6b7684]">데이터가 없어요.</p>
+        <p className="mt-3 text-[13px] text-[var(--c-fg-3)]">데이터가 없어요.</p>
       ) : viewMode === "chart" ? (
         <InvestorTrendChart points={points} />
       ) : (
         <InvestorTrendTable points={points} />
       )}
 
-      <p className="mt-3 border-t border-[#f2f4f6] pt-3 text-[12px] leading-5 text-[#6b7684]">
+      <p className="mt-3 border-t border-[var(--c-fill)] pt-3 text-[12px] leading-5 text-[var(--c-fg-3)]">
         KIS 종목별 투자자매매동향(일별) 기준 순매수 거래대금이에요. 당일
         데이터는 장 종료 후 반영됩니다.
       </p>
@@ -1944,7 +1954,7 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
           left={<ChevronLeft />}
           onLeftClick={() => router.back()}
         />
-        <div className="px-5 py-16 text-center text-sm font-semibold text-[#6b7684]">
+        <div className="px-5 py-16 text-center text-sm font-semibold text-[var(--c-fg-3)]">
           종목을 찾을 수 없어요.
         </div>
       </AppShell>
@@ -1968,7 +1978,7 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
         onLeftClick={() => router.back()}
         right={
           <Heart
-            className={`h-5 w-5 ${heart.watched ? "text-[#f04452]" : ""}`}
+            className={`h-5 w-5 ${heart.watched ? "text-[var(--c-up)]" : ""}`}
             fill={heart.watched ? "currentColor" : "none"}
           />
         }
@@ -1978,20 +1988,20 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
         <StatusPill />
 
         <div>
-          <p className="text-sm font-bold text-[#6b7684]">
+          <p className="text-sm font-bold text-[var(--c-fg-3)]">
             {stock.sector} · {stock.ticker}
           </p>
-          <p className="mt-1 text-[30px] font-bold tracking-[-0.03em] text-[#191f28]">
+          <p className="mt-1 text-[30px] font-bold tracking-[-0.03em] text-[var(--c-fg)]">
             {formatKRW(stock.price)}원
           </p>
           <p
-            className={`mt-1 text-sm font-bold ${tone === "up" ? "text-[#f04452]" : tone === "down" ? "text-[#1b64da]" : "text-[#6b7684]"}`}
+            className={`mt-1 text-sm font-bold ${tone === "up" ? "text-[var(--c-up)]" : tone === "down" ? "text-[var(--c-down)]" : "text-[var(--c-fg-3)]"}`}
           >
             {tone === "up" ? "▲ " : tone === "down" ? "▼ " : ""}
             {Math.abs(stock.chg).toFixed(2)}% 오늘
           </p>
           {heart.error ? (
-            <p className="mt-1 text-xs font-semibold text-[#f04452]">
+            <p className="mt-1 text-xs font-semibold text-[var(--c-up)]">
               {heart.error}
             </p>
           ) : null}
@@ -1999,9 +2009,9 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
 
         <ErrorBoundary
           fallback={(error) => (
-            <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-              <h2 className="text-base font-bold text-[#191f28]">주가</h2>
-              <p className="mt-3 text-[13px] leading-5 text-[#6b7684]">
+            <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+              <h2 className="text-base font-bold text-[var(--c-fg)]">주가</h2>
+              <p className="mt-3 text-[13px] leading-5 text-[var(--c-fg-3)]">
                 {error.message || "일봉 데이터를 불러오지 못했어요."}
               </p>
             </div>
@@ -2013,31 +2023,31 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
           </ClientSuspense>
         </ErrorBoundary>
 
-        <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
+        <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#191f28]">
+            <h2 className="text-base font-bold text-[var(--c-fg)]">
               조건 충족 현황
             </h2>
-            <span className="text-sm font-semibold text-[#191f28]">
+            <span className="text-sm font-semibold text-[var(--c-fg)]">
               {rec.label}
             </span>
           </div>
-          <p className="mt-2 text-[13px] leading-5 text-[#4e5968]">
+          <p className="mt-2 text-[13px] leading-5 text-[var(--c-fg-2)]">
             {rec.reason}
           </p>
-          <p className="mt-3 border-t border-[#f2f4f6] pt-3 text-[12px] leading-5 text-[#6b7684]">
+          <p className="mt-3 border-t border-[var(--c-fill)] pt-3 text-[12px] leading-5 text-[var(--c-fg-3)]">
             아래 {SCREENER_TOTAL_RULES}개 공개 지표 조건식과 업종 평균 대비
             PER·PBR만으로 계산한 결과입니다.
           </p>
         </div>
 
-        <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
+        <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#191f28]">
+            <h2 className="text-base font-bold text-[var(--c-fg)]">
               스크리너 조건 충족 현황
             </h2>
             <span
-              className={`text-sm font-bold ${score >= SCREENER_PASS_THRESHOLD ? "text-[#0b7a5a]" : "text-[#6b7684]"}`}
+              className={`text-sm font-bold ${score >= SCREENER_PASS_THRESHOLD ? "text-[var(--brand)]" : "text-[var(--c-fg-3)]"}`}
             >
               {score}/{SCREENER_TOTAL_RULES}
             </span>
@@ -2050,25 +2060,25 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
               >
                 <span
                   className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${
-                    c.pass ? "bg-[#e6f9f1]" : "bg-[#f2f4f6]"
+                    c.pass ? "bg-[var(--c-brand-bg)]" : "bg-[var(--c-fill)]"
                   }`}
                 >
                   {c.pass ? (
                     <Check
-                      className="h-2.5 w-2.5 text-[#0b7a5a]"
+                      className="h-2.5 w-2.5 text-[var(--brand)]"
                       strokeWidth={3}
                     />
                   ) : (
-                    <span className="h-1 w-1 rounded-full bg-[#c3c9d1]" />
+                    <span className="h-1 w-1 rounded-full bg-[var(--c-fg-4)]" />
                   )}
                 </span>
-                <span className={c.pass ? "text-[#333d4b]" : "text-[#6b7684]"}>
+                <span className={c.pass ? "text-[var(--c-fg)]" : "text-[var(--c-fg-3)]"}>
                   {c.label}
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 border-t border-[#f2f4f6] pt-3 text-[12px] leading-5 text-[#6b7684]">
+          <p className="mt-3 border-t border-[var(--c-fill)] pt-3 text-[12px] leading-5 text-[var(--c-fg-3)]">
             위 {SCREENER_TOTAL_RULES}개 규칙은 전부 공개 지표로 계산됩니다. AI의
             판단이 아니라 조건식 결과이며, {SCREENER_PASS_THRESHOLD}개 이상 충족
             시 홈 화면의 &quot;스크리너 통과&quot;에 노출됩니다.
@@ -2091,9 +2101,9 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
 
         <ErrorBoundary
           fallback={(error) => (
-            <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-              <h2 className="text-base font-bold text-[#191f28]">재무 정보</h2>
-              <p className="mt-3 text-[13px] leading-5 text-[#6b7684]">
+            <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+              <h2 className="text-base font-bold text-[var(--c-fg)]">재무 정보</h2>
+              <p className="mt-3 text-[13px] leading-5 text-[var(--c-fg-3)]">
                 {error.message || "재무 정보를 불러오지 못했어요."}
               </p>
             </div>
@@ -2107,11 +2117,11 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
 
         <ErrorBoundary
           fallback={(error) => (
-            <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-              <h2 className="text-base font-bold text-[#191f28]">
+            <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+              <h2 className="text-base font-bold text-[var(--c-fg)]">
                 투자자 매매동향
               </h2>
-              <p className="mt-3 text-[13px] leading-5 text-[#6b7684]">
+              <p className="mt-3 text-[13px] leading-5 text-[var(--c-fg-3)]">
                 {error.message || "투자자매매동향을 불러오지 못했어요."}
               </p>
             </div>
@@ -2125,9 +2135,9 @@ export function StockDetailScreen({ ticker }: { ticker: string }) {
 
         <ErrorBoundary
           fallback={(error) => (
-            <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-              <h2 className="text-base font-bold text-[#191f28]">관련 뉴스</h2>
-              <p className="mt-3 text-[13px] leading-5 text-[#6b7684]">
+            <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+              <h2 className="text-base font-bold text-[var(--c-fg)]">관련 뉴스</h2>
+              <p className="mt-3 text-[13px] leading-5 text-[var(--c-fg-3)]">
                 {error.message || "뉴스를 불러오지 못했어요."}
               </p>
             </div>
@@ -2177,11 +2187,11 @@ export function SearchScreen() {
         onLeftClick={() => router.back()}
       />
       <section className="space-y-4 px-5 pb-8 pt-3 lg:max-w-[720px] lg:px-8">
-        <div className="flex items-center gap-2 rounded-md bg-white px-4 py-3 ring-1 ring-[#e5e8eb]">
-          <Search className="h-4 w-4 text-[#6b7684]" />
+        <div className="flex items-center gap-2 rounded-md bg-[var(--c-surface)] px-4 py-3 ring-1 ring-[var(--c-line)]">
+          <Search className="h-4 w-4 text-[var(--c-fg-3)]" />
           <input
             autoFocus
-            className="w-full bg-transparent text-sm font-medium text-[#191f28] outline-none placeholder:text-[#b0b8c1]"
+            className="w-full bg-transparent text-sm font-medium text-[var(--c-fg)] outline-none placeholder:text-[var(--c-fg-4)]"
             onChange={(e) => setQuery(e.target.value)}
             placeholder="종목명 또는 코드 검색"
             value={query}
@@ -2200,8 +2210,8 @@ export function SearchScreen() {
               aria-pressed={sector === sec}
               className={`h-9 shrink-0 rounded-md px-3 text-[13px] font-medium ${
                 sector === sec
-                  ? "bg-[#191f28] text-white"
-                  : "border border-[#e5e8eb] bg-white text-[#4e5968]"
+                  ? "bg-[var(--c-fg)] text-[var(--c-bg)]"
+                  : "border border-[var(--c-line)] bg-[var(--c-surface)] text-[var(--c-fg-2)]"
               }`}
               key={sec}
               onClick={() => setSector(sec)}
@@ -2303,11 +2313,11 @@ export function AlertSettingsScreen() {
     <AppShell>
       <TopBar title="알림" left={<ChevronLeft />} onLeftClick={() => router.back()} />
       <section className="px-5 pb-8 pt-3 lg:max-w-[640px] lg:px-8">
-        <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
+        <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0">
-              <h2 className="text-base font-bold text-[#191f28]">공시 알림</h2>
-              <p className="mt-1 text-[13px] leading-5 text-[#6b7684]">
+              <h2 className="text-base font-bold text-[var(--c-fg)]">공시 알림</h2>
+              <p className="mt-1 text-[13px] leading-5 text-[var(--c-fg-3)]">
                 실적·자본변동 등 중요한 공시가 등록되면 휴대폰 알림으로
                 알려드려요. 관심종목 등록 여부와 무관하게 앱에서 다루는
                 시가총액 상위 200종목이 대상이에요.
@@ -2317,7 +2327,7 @@ export function AlertSettingsScreen() {
               aria-checked={!!enabled}
               aria-label="공시 알림"
               className={`relative h-7 w-12 shrink-0 rounded-full transition disabled:opacity-50 ${
-                enabled ? "bg-[var(--brand)]" : "bg-[#8b95a1]"
+                enabled ? "bg-[var(--brand)]" : "bg-[var(--c-fg-4)]"
               }`}
               disabled={enabled === null || saving}
               role="switch"
@@ -2332,16 +2342,16 @@ export function AlertSettingsScreen() {
             </button>
           </div>
           {error ? (
-            <p className="mt-3 text-[13px] font-semibold text-[#f04452]">{error}</p>
+            <p className="mt-3 text-[13px] font-semibold text-[var(--c-up)]">{error}</p>
           ) : null}
         </div>
-        <p className="mt-3 break-keep text-[12px] leading-5 text-[#6b7684]">
+        <p className="mt-3 break-keep text-[12px] leading-5 text-[var(--c-fg-3)]">
           휴대폰 자체 알림 권한이 꺼져 있으면 이 설정과 상관없이 알림이 안 와요.
           기기 설정에서도 알림 권한을 확인해 주세요.
         </p>
 
         <button
-          className="mt-4 h-12 w-full rounded-md border border-[#d1d6db] bg-white text-[15px] font-semibold text-[#191f28] active:bg-[#f2f4f6] disabled:opacity-50"
+          className="mt-4 h-12 w-full rounded-md border border-[var(--c-line-strong)] bg-[var(--c-surface)] text-[15px] font-semibold text-[var(--c-fg)] active:bg-[var(--c-fill)] disabled:opacity-50"
           disabled={testing}
           onClick={sendTestPush}
           type="button"
@@ -2351,7 +2361,7 @@ export function AlertSettingsScreen() {
         {testStatus ? (
           <p
             className={`mt-2 text-[13px] font-semibold ${
-              testStatus.ok ? "text-[#0b7a5a]" : "text-[#f04452]"
+              testStatus.ok ? "text-[var(--brand)]" : "text-[var(--c-up)]"
             }`}
           >
             {testStatus.message}
@@ -2500,16 +2510,16 @@ function WatchlistBody({ initialItems }: { initialItems?: WatchlistItem[] }) {
     <section className="space-y-4 px-5 pb-8 pt-3 lg:max-w-[720px] lg:px-8">
       <div className="flex items-center justify-between">
         <WsStatusPill />
-        <p className="text-sm font-bold text-[#6b7684]">
+        <p className="text-sm font-bold text-[var(--c-fg-3)]">
           {items.length}/{WATCHLIST_LIMIT}개
         </p>
       </div>
 
       <div className="relative">
-        <div className="flex items-center gap-2 rounded-md bg-white px-4 py-3 ring-1 ring-[#e5e8eb]">
-          <Search className="h-4 w-4 text-[#6b7684]" />
+        <div className="flex items-center gap-2 rounded-md bg-[var(--c-surface)] px-4 py-3 ring-1 ring-[var(--c-line)]">
+          <Search className="h-4 w-4 text-[var(--c-fg-3)]" />
           <input
-            className="w-full bg-transparent text-sm font-medium text-[#191f28] outline-none placeholder:text-[#b0b8c1]"
+            className="w-full bg-transparent text-sm font-medium text-[var(--c-fg)] outline-none placeholder:text-[var(--c-fg-4)]"
             onBlur={() => setInputFocused(false)}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setInputFocused(true)}
@@ -2519,10 +2529,10 @@ function WatchlistBody({ initialItems }: { initialItems?: WatchlistItem[] }) {
           />
         </div>
         {candidates.length ? (
-          <div className="absolute z-10 mt-1 max-h-72 w-full space-y-1 overflow-y-auto rounded-lg bg-white p-2 shadow-[0_4px_16px_rgba(25,31,40,0.06)] ring-1 ring-[#e5e8eb]">
+          <div className="absolute z-10 mt-1 max-h-72 w-full space-y-1 overflow-y-auto rounded-lg bg-[var(--c-surface)] p-2 shadow-[0_4px_16px_rgba(25,31,40,0.06)] ring-1 ring-[var(--c-line)]">
             {candidates.map((s) => (
               <button
-                className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm font-semibold text-[#191f28] hover:bg-[#f2f4f6] disabled:opacity-50"
+                className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm font-semibold text-[var(--c-fg)] hover:bg-[var(--c-fill)] disabled:opacity-50"
                 disabled={busyTicker === s.ticker}
                 key={s.ticker}
                 // input이 blur되기 전에 클릭 이벤트가 씹히지 않도록, mousedown에서
@@ -2533,7 +2543,7 @@ function WatchlistBody({ initialItems }: { initialItems?: WatchlistItem[] }) {
               >
                 <span>
                   {s.name}{" "}
-                  <span className="text-xs font-medium text-[#6b7684]">
+                  <span className="text-xs font-medium text-[var(--c-fg-3)]">
                     {s.ticker}
                   </span>
                 </span>
@@ -2548,8 +2558,8 @@ function WatchlistBody({ initialItems }: { initialItems?: WatchlistItem[] }) {
         <button
           className={`rounded-full px-3 py-1.5 text-xs font-bold ${
             !showAllCandidates
-              ? "bg-[#191f28] text-white"
-              : "bg-white text-[#6b7684] ring-1 ring-[#e5e8eb]"
+              ? "bg-[var(--c-fg)] text-[var(--c-bg)]"
+              : "bg-[var(--c-surface)] text-[var(--c-fg-3)] ring-1 ring-[var(--c-line)]"
           }`}
           onClick={() => setShowAllCandidates(false)}
           type="button"
@@ -2559,8 +2569,8 @@ function WatchlistBody({ initialItems }: { initialItems?: WatchlistItem[] }) {
         <button
           className={`rounded-full px-3 py-1.5 text-xs font-bold ${
             showAllCandidates
-              ? "bg-[#191f28] text-white"
-              : "bg-white text-[#6b7684] ring-1 ring-[#e5e8eb]"
+              ? "bg-[var(--c-fg)] text-[var(--c-bg)]"
+              : "bg-[var(--c-surface)] text-[var(--c-fg-3)] ring-1 ring-[var(--c-line)]"
           }`}
           onClick={() => setShowAllCandidates(true)}
           type="button"
@@ -2570,15 +2580,15 @@ function WatchlistBody({ initialItems }: { initialItems?: WatchlistItem[] }) {
       </div> */}
 
       {error ? (
-        <p className="text-xs font-semibold text-[#f04452]">{error}</p>
+        <p className="text-xs font-semibold text-[var(--c-up)]">{error}</p>
       ) : null}
 
-      <p className="text-xs font-medium leading-5 text-[#6b7684]">
+      <p className="text-xs font-medium leading-5 text-[var(--c-fg-3)]">
         시가총액 상위 200종목 중에서 최대 {WATCHLIST_LIMIT}개까지 담을 수
         있어요. 담아둔 종목은 체결가가 바뀔 때마다 바로 반영돼요.
       </p>
 
-      <div className="rounded-lg bg-white px-4 ring-1 ring-[#e5e8eb]">
+      <div className="rounded-lg bg-[var(--c-surface)] px-4 ring-1 ring-[var(--c-line)]">
         {items.length === 0 && !pendingAdd ? (
           <EmptyState text="아직 관심종목이 없어요. 위에서 검색해서 추가해보세요." />
         ) : (
@@ -2620,17 +2630,17 @@ function WatchlistRowSkeleton({
   ticker: string;
 }) {
   return (
-    <div className="flex items-center gap-1 border-b border-[#eef0f2] py-3">
+    <div className="flex items-center gap-1 border-b border-[var(--c-line)] py-3">
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-[16px] font-semibold leading-6 text-[#191f28]">
+        <h3 className="truncate text-[16px] font-semibold leading-6 text-[var(--c-fg)]">
           {name}
         </h3>
-        <p className="mt-0.5 text-[13px] text-[#6b7684]">{ticker}</p>
-        <div className="mt-2 h-3 w-24 animate-pulse rounded bg-[#f2f4f6]" />
+        <p className="mt-0.5 text-[13px] text-[var(--c-fg-3)]">{ticker}</p>
+        <div className="mt-2 h-3 w-24 animate-pulse rounded bg-[var(--c-fill)]" />
       </div>
       <div className="shrink-0 space-y-2 text-right">
-        <div className="ml-auto h-4 w-16 animate-pulse rounded bg-[#eef0f2]" />
-        <div className="ml-auto h-3 w-10 animate-pulse rounded bg-[#f2f4f6]" />
+        <div className="ml-auto h-4 w-16 animate-pulse rounded bg-[var(--c-line)]" />
+        <div className="ml-auto h-3 w-10 animate-pulse rounded bg-[var(--c-fill)]" />
       </div>
     </div>
   );
@@ -2653,8 +2663,8 @@ function WatchlistRow({
   // hover/press 때만 빨갛게 표시한다.
   if (!stock) {
     return (
-      <div className="flex items-center justify-between gap-2 border-b border-[#eef0f2] py-4">
-        <p className="min-w-0 truncate text-sm text-[#6b7684]">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--c-line)] py-4">
+        <p className="min-w-0 truncate text-sm text-[var(--c-fg-3)]">
           {item.name ?? item.ticker} · 시세 정보 없음
         </p>
         <DeleteWatchlistButton
@@ -2669,7 +2679,7 @@ function WatchlistRow({
   const pass = score >= SCREENER_PASS_THRESHOLD;
 
   return (
-    <div className="flex items-center gap-1 border-b border-[#eef0f2] py-3">
+    <div className="flex items-center gap-1 border-b border-[var(--c-line)] py-3">
       <Link
         aria-disabled={busy}
         className={`min-w-0 flex-1 ${busy ? "pointer-events-none opacity-60" : ""}`}
@@ -2682,23 +2692,23 @@ function WatchlistRow({
           if (busy) e.preventDefault();
         }}
       >
-        <h3 className="truncate text-[16px] font-semibold leading-6 text-[#191f28]">
+        <h3 className="truncate text-[16px] font-semibold leading-6 text-[var(--c-fg)]">
           {stock.name}
         </h3>
-        <p className="mt-0.5 truncate text-[13px] text-[#6b7684]">
+        <p className="mt-0.5 truncate text-[13px] text-[var(--c-fg-3)]">
           {stock.sector} · {stock.ticker}
         </p>
-        <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[#6b7684]">
+        <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[var(--c-fg-3)]">
           <ScoreMeter pass={pass} score={score} />
           <span className="sr-only">스크리너</span>
-          <span className={pass ? "font-semibold text-[#191f28]" : undefined}>
+          <span className={pass ? "font-semibold text-[var(--c-fg)]" : undefined}>
             {score}/{SCREENER_TOTAL_RULES}
           </span>
           {stock.macdRebound ? <span>· 반등 기대</span> : null}
         </p>
       </Link>
       <div className="shrink-0 text-right">
-        <p className="text-[15px] font-semibold tabular-nums text-[#191f28]">
+        <p className="text-[15px] font-semibold tabular-nums text-[var(--c-fg)]">
           {formatKRW(stock.price)}
         </p>
         <ChangeRate chg={stock.chg} />
@@ -2721,7 +2731,7 @@ function DeleteWatchlistButton({
   return (
     <button
       aria-label="관심종목에서 삭제"
-      className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#c3c9d1] transition hover:bg-[#fdeeee] hover:text-[#f04452] active:scale-90 disabled:opacity-50"
+      className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--c-fg-4)] transition hover:bg-[var(--c-danger-bg)] hover:text-[var(--c-up)] active:scale-90 disabled:opacity-50"
       disabled={busy}
       onClick={onClick}
     >

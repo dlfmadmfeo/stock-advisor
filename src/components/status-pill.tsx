@@ -12,7 +12,7 @@ const sourceLabel: Record<string, string> = {
 // 내부 연동 상태(KIS/Yahoo/웹소켓) 표시라 관리자 계정에서만 보여준다.
 function StatusLine({
   dotClass,
-  textClass = "text-[#6b7684]",
+  textClass = "text-[var(--c-fg-3)]",
   children,
 }: {
   dotClass: string;
@@ -35,19 +35,19 @@ export function StatusPill() {
   if (!session?.isAdmin) return null;
 
   if (status === "checking") {
-    return <StatusLine dotClass="bg-[#8b95a1]">실시간 연동 확인 중…</StatusLine>;
+    return <StatusLine dotClass="bg-[var(--c-fg-4)]">실시간 연동 확인 중…</StatusLine>;
   }
 
   if (status === "live") {
     return (
-      <StatusLine dotClass="bg-[#0b7a5a]">
+      <StatusLine dotClass="bg-[var(--brand)]">
         {source ? (sourceLabel[source] ?? "실시간 연동됨") : "실시간 연동됨"}
       </StatusLine>
     );
   }
 
   return (
-    <StatusLine dotClass="bg-[#c2410c]" textClass="text-[#c2410c]">
+    <StatusLine dotClass="bg-[var(--c-warn)]" textClass="text-[var(--c-warn)]">
       샘플 데이터 표시 중 (실시간 연동 실패)
     </StatusLine>
   );
@@ -62,8 +62,8 @@ export function WsStatusPill() {
   if (!session?.isAdmin) return null;
 
   return connected ? (
-    <StatusLine dotClass="bg-[#0b7a5a]">실시간 푸시 연결됨</StatusLine>
+    <StatusLine dotClass="bg-[var(--brand)]">실시간 푸시 연결됨</StatusLine>
   ) : (
-    <StatusLine dotClass="bg-[#b0b8c1]">실시간 푸시 연결 안 됨</StatusLine>
+    <StatusLine dotClass="bg-[var(--c-fg-4)]">실시간 푸시 연결 안 됨</StatusLine>
   );
 }

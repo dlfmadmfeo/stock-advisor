@@ -473,10 +473,9 @@ export function LoginScreen({ mode }: { mode: Mode }) {
           </div>
         </form>
 
-        {/* 성공 오버레이: 다음 화면(홈)과 같은 밝은 배경이라, 어두운 로그인
-            화면에서 밝은 홈으로 넘어갈 때 버튼을 누른 순간 한 번만 밝아진다. */}
+        {/* 성공 오버레이: 홈(차콜 다크)과 같은 배경색 */}
         {success ? (
-          <div className="absolute inset-0 grid place-items-center bg-[#f5f6f8] text-[#191f28]">
+          <div className="absolute inset-0 grid place-items-center bg-[var(--c-bg)] text-white">
             <div className="flex flex-col items-center text-center">
               <div className="grid h-16 w-16 place-items-center rounded-full bg-[var(--brand)]">
                 <Check className="h-8 w-8 text-white" strokeWidth={3} />
@@ -484,7 +483,7 @@ export function LoginScreen({ mode }: { mode: Mode }) {
               <p className="mt-4 text-lg font-bold">
                 {mode === "login" ? "로그인했어요" : "가입이 끝났어요"}
               </p>
-              <p className="mt-1 text-sm text-[#6b7684]">홈 화면으로 이동할게요.</p>
+              <p className="mt-1 text-sm text-white/80">홈 화면으로 이동할게요.</p>
             </div>
           </div>
         ) : null}

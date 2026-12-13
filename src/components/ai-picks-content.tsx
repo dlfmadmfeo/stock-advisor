@@ -43,8 +43,8 @@ export function AiPicksContent({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]">
-        <p className="text-xs font-semibold leading-5 text-[#6b7684]">
+      <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]">
+        <p className="text-xs font-semibold leading-5 text-[var(--c-fg-3)]">
           AI가 스크리너 조건·재무 스냅샷·최근 뉴스를 바탕으로 작성한 설명이에요.
           매수·매도 판단이 아니라 데이터 사이의 관계를 요약한 참고 자료예요.
         </p>
@@ -58,25 +58,25 @@ export function AiPicksContent({
           {loading ? "생성 중… (몇십 초 걸려요)" : "다시 생성하기"}
         </button>
         {generatedAt ? (
-          <p className="mt-2 text-[12px] font-semibold text-[#6b7684]">
+          <p className="mt-2 text-[12px] font-semibold text-[var(--c-fg-3)]">
             마지막 생성: {new Date(generatedAt).toLocaleString("ko-KR")}
           </p>
         ) : null}
         {error ? (
-          <p className="mt-2 text-[12px] font-semibold text-[#d6333f]">{error}</p>
+          <p className="mt-2 text-[12px] font-semibold text-[var(--c-up)]">{error}</p>
         ) : null}
       </div>
 
       {picks && picks.length > 0 ? (
         <div className="space-y-3">
           {picks.map((p) => (
-            <div className="rounded-lg bg-white p-4 ring-1 ring-[#e5e8eb]" key={p.ticker}>
-              <p className="text-sm font-bold text-[#191f28]">
-                {p.name} <span className="font-medium text-[#6b7684]">{p.ticker}</span>
+            <div className="rounded-lg bg-[var(--c-surface)] p-4 ring-1 ring-[var(--c-line)]" key={p.ticker}>
+              <p className="text-sm font-bold text-[var(--c-fg)]">
+                {p.name} <span className="font-medium text-[var(--c-fg-3)]">{p.ticker}</span>
               </p>
-              <p className="mt-1.5 text-sm leading-5 text-[#4e5968]">{p.highlight}</p>
+              <p className="mt-1.5 text-sm leading-5 text-[var(--c-fg-2)]">{p.highlight}</p>
               {p.caution ? (
-                <p className="mt-2 flex items-start gap-1.5 border-t border-[#eef0f2] pt-2 text-[12px] leading-4 text-[#9a5b00]">
+                <p className="mt-2 flex items-start gap-1.5 border-t border-[var(--c-line)] pt-2 text-[12px] leading-4 text-[var(--c-warn)]">
                   <TriangleAlert className="mt-px h-3.5 w-3.5 shrink-0" />
                   {p.caution}
                 </p>
