@@ -41,7 +41,7 @@ export function UserMenu() {
     <div className="relative" ref={rootRef}>
       <button
         aria-label="프로필 메뉴 열기"
-        className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-fg)] active:bg-[var(--c-fill)]"
+        className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-bar-fg)] active:bg-white/10"
         onClick={() => setOpen((v) => !v)}
         type="button"
       >

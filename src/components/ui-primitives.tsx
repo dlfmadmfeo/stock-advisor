@@ -27,9 +27,9 @@ export function TopBar({
   rightHref?: string;
 }) {
   const buttonClass =
-    "grid h-11 w-11 place-items-center rounded-md text-[var(--c-fg)] active:bg-[var(--c-fill)] [&_svg]:h-5 [&_svg]:w-5";
+    "grid h-11 w-11 place-items-center rounded-md text-[var(--c-bar-fg)] active:bg-white/10 [&_svg]:h-5 [&_svg]:w-5";
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between border-b border-[var(--c-line)] bg-[var(--c-surface)] px-3 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between bg-[var(--c-bar)] px-3 lg:px-8">
       <div className="flex w-11 items-center justify-start">
         {left ? (
           onLeftClick ? (
@@ -43,7 +43,7 @@ export function TopBar({
           <div className="h-11 w-11" />
         )}
       </div>
-      <h1 className="text-[17px] font-bold tracking-[-0.01em] text-[var(--c-fg)]">
+      <h1 className="text-[17px] font-bold tracking-[-0.01em] text-[var(--c-bar-fg)]">
         {title}
       </h1>
       <div className="flex w-11 items-center justify-end">
@@ -69,7 +69,7 @@ export function TopBar({
 
 export function IconButton({ children }: { children: React.ReactNode }) {
   return (
-    <button className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-fg)] active:bg-[var(--c-fill)] [&_svg]:h-5 [&_svg]:w-5">
+    <button className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-bar-fg)] active:bg-white/10 [&_svg]:h-5 [&_svg]:w-5">
       {children}
     </button>
   );

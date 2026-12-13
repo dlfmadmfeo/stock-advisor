@@ -115,11 +115,11 @@ function usePortfolioTotals() {
 // 업종명은 KIS가 주는 값을 그대로 쓰므로(예: "반도체와반도체장비") 고정 태그로
 // 색을 매칭하지 않고, 순서 기반 팔레트로 업종마다 구분되는 색을 준다.
 const CHART_PALETTE = [
-  "#5b9bff",
+  "#3182f6",
   "#ff7a00",
   "#00a878",
   "#8b5cf6",
-  "#ff6b6b",
+  "#f04452",
   "#0ea5e9",
   "#c2984f",
   "#6b7684",
@@ -206,7 +206,9 @@ export function NotificationsScreen() {
         {/* 문장 대신 숫자 자체를 크게 보여줍니다(장식 대신 숫자로 위계를 줌).
             "200종목 중 스크리너 통과"를 작은 라벨로 먼저 읽고 큰 숫자가 따라오는
             구조라 "111/200" 같은 약식 표기보다 뜻이 바로 읽혀요. */}
-        <div className="pt-2">
+        {/* 요약은 B 시안: 회색 띠 위 흰 카드. 아래 종목 목록은 흰 바탕에 평면. */}
+        <div className="-mx-5 bg-[var(--c-fill)] px-3 py-3 lg:mx-0 lg:rounded-lg">
+        <div className="rounded-2xl bg-[var(--c-surface)] p-5">
           <p className="text-[13px] font-medium text-[var(--c-fg-3)]">
             {stocks.length > 0
               ? `${stocks.length}종목 중 스크리너 통과`
@@ -243,6 +245,7 @@ export function NotificationsScreen() {
           <ScreenerCriteria />
           <HomeWatchlistLink />
         </div>
+        </div>
 
         {/* 연동 상태·유니버스 새로고침은 관리자 계정에서만 렌더링돼요(세 컴포넌트
             모두 비관리자에겐 null). 내용이 없으면 줄 자체도 숨깁니다. */}
@@ -251,9 +254,6 @@ export function NotificationsScreen() {
           <WsStatusPill />
           <RefreshUniverseButton />
         </div>
-
-        {/* 요약과 목록 사이 구분 띠(카드 대신 바탕 위에 평면으로 놓는 C 시안) */}
-        <div aria-hidden className="-mx-5 mt-4 h-2 bg-[var(--c-sep)] lg:mx-0 lg:rounded" />
 
         <div className="mt-1">
           <PagedStockList
@@ -467,7 +467,7 @@ export function AnalysisScreen() {
 }
 
 function buildDonutGradient(entries: [string, number][], total: number) {
-  if (!total || entries.length === 0) return "conic-gradient(#3d444d 0 100%)";
+  if (!total || entries.length === 0) return "conic-gradient(#d1d6db 0 100%)";
   let acc = 0;
   const stops = entries.map(([, value], i) => {
     const from = acc;
@@ -508,14 +508,14 @@ export function BackTopBar({
 function HomeHeader() {
   const router = useRouter();
   return (
-    <header className="flex h-14 items-center justify-between px-5 lg:px-8 lg:pt-6">
-      <h1 className="text-lg font-bold tracking-[-0.01em] text-[var(--c-fg)]">
+    <header className="flex h-14 items-center justify-between bg-[var(--c-bar)] px-5 lg:px-8">
+      <h1 className="text-lg font-bold tracking-[-0.01em] text-[var(--c-bar-fg)]">
         주식 어드바이저
       </h1>
       <div className="-mr-2.5 flex items-center">
         <button
           aria-label="종목 검색"
-          className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-fg)] active:bg-[var(--c-fill)]"
+          className="grid h-11 w-11 place-items-center rounded-md text-[var(--c-bar-fg)] active:bg-white/10"
           onClick={() => router.push("/search")}
           type="button"
         >
@@ -1312,7 +1312,7 @@ function PriceLineChart({ bars }: { bars: DailyBar[] }) {
   const gradientId = "price-fill-gradient";
   // 한국 시세 색 관례: 기간 시작 대비 올랐으면 빨강, 내렸으면 파랑.
   const rising = closes.length < 2 || closes[closes.length - 1] >= closes[0];
-  const lineColor = rising ? "#ff6b6b" : "#5b9bff";
+  const lineColor = rising ? "#f04452" : "#3182f6";
 
   return (
     <svg
@@ -1362,7 +1362,7 @@ function VolumeChart({ bars }: { bars: DailyBar[] }) {
         const up = i === 0 || b.close >= bars[i - 1].close;
         return (
           <rect
-            fill={up ? "#ff6b6b" : "#5b9bff"}
+            fill={up ? "#f04452" : "#3182f6"}
             fillOpacity={0.55}
             height={barHeight}
             key={b.date}
@@ -1403,13 +1403,13 @@ function MacdChart({ points }: { points: MacdPoint[] }) {
       preserveAspectRatio="none"
       viewBox={`0 0 ${width} ${height}`}
     >
-      <line stroke="#2e343c" strokeWidth={1} x1={padX} x2={width - padX} y1={yMid} y2={yMid} />
+      <line stroke="#e5e8eb" strokeWidth={1} x1={padX} x2={width - padX} y1={yMid} y2={yMid} />
       {points.map((p, i) => {
         const y = yAt(p.histogram);
         const barHeight = Math.abs(y - yMid);
         return (
           <rect
-            fill={p.histogram >= 0 ? "#ff6b6b" : "#5b9bff"}
+            fill={p.histogram >= 0 ? "#f04452" : "#3182f6"}
             height={barHeight}
             key={p.date}
             width={barWidth}
@@ -1421,7 +1421,7 @@ function MacdChart({ points }: { points: MacdPoint[] }) {
       <path
         d={pathFor((p) => p.macd)}
         fill="none"
-        stroke="#5b9bff"
+        stroke="#3182f6"
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={2}
@@ -1429,7 +1429,7 @@ function MacdChart({ points }: { points: MacdPoint[] }) {
       <path
         d={pathFor((p) => p.signal)}
         fill="none"
-        stroke="#f0a43a"
+        stroke="#a16207"
         strokeDasharray="4 3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -1529,15 +1529,15 @@ function StockChartsCard({ ticker }: { ticker: string }) {
             <MacdChart points={displayMacd} />
             <div className="mt-2 flex flex-wrap gap-3">
               <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--c-fg-2)]">
-                <span className="h-2 w-2 rounded-full" style={{ background: "#5b9bff" }} />
+                <span className="h-2 w-2 rounded-full" style={{ background: "#3182f6" }} />
                 MACD선
               </span>
               <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--c-fg-2)]">
-                <span className="h-2 w-2 rounded-full" style={{ background: "#f0a43a" }} />
+                <span className="h-2 w-2 rounded-full" style={{ background: "#a16207" }} />
                 시그널선
               </span>
               <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--c-fg-2)]">
-                <span className="h-2 w-2 rounded-full" style={{ background: "#ff6b6b" }} />
+                <span className="h-2 w-2 rounded-full" style={{ background: "#f04452" }} />
                 모멘텀 +
               </span>
             </div>
@@ -1728,9 +1728,9 @@ const INVESTOR_SERIES: {
   color: string;
   value: (p: InvestorTrendPoint) => number;
 }[] = [
-  { label: "외국인", color: "#8b85ff", value: (p) => p.frgnNetAmount },
+  { label: "외국인", color: "#4f46e5", value: (p) => p.frgnNetAmount },
   { label: "기관", color: "#00a878", value: (p) => p.orgnNetAmount },
-  { label: "개인", color: "#f0a43a", value: (p) => p.prsnNetAmount },
+  { label: "개인", color: "#c2410c", value: (p) => p.prsnNetAmount },
 ];
 
 // 차트/테이블에 한 번에 너무 많은 점을 넣으면 안 보이니, 최근 이만큼만.
@@ -1779,7 +1779,7 @@ function InvestorTrendChart({ points }: { points: InvestorTrendPoint[] }) {
       >
         {/* 0 기준선 — 이 위는 순매수(+), 아래는 순매도(-) */}
         <line
-          stroke="#2e343c"
+          stroke="#e5e8eb"
           strokeWidth={1}
           x1={padX}
           x2={width - padX}
