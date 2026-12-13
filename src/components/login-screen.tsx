@@ -251,7 +251,7 @@ export function LoginScreen({ mode }: { mode: Mode }) {
       >
         <form
           noValidate
-          className="animate-auth-mode-in flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10"
+          className="flex h-full flex-col overflow-y-auto px-8 pb-8 pt-10"
           onSubmit={handleSubmit}
         >
           {/* 브랜딩: 남는 세로 공간 한가운데 */}
@@ -262,8 +262,8 @@ export function LoginScreen({ mode }: { mode: Mode }) {
             </h1>
           </div>
 
-          {/* 폼 */}
-          <div className="flex flex-col gap-3">
+          {/* 폼: 로고는 로딩 화면과 같은 자리에 고정, 입력칸부터만 나타남 */}
+          <div className="animate-auth-mode-in flex flex-col gap-3">
             <label className="sr-only" htmlFor="login-email">
               이메일
             </label>
@@ -450,7 +450,7 @@ export function LoginScreen({ mode }: { mode: Mode }) {
 
           {/* 하단 링크 */}
           {mode === "login" ? (
-            <nav className="mt-5 flex justify-center text-[15px] font-medium">
+            <nav className="animate-auth-mode-in mt-5 flex justify-center text-[15px] font-medium">
               <Link className="px-5 py-1" href="/forgot-password">
                 비밀번호 찾기
               </Link>
@@ -460,7 +460,7 @@ export function LoginScreen({ mode }: { mode: Mode }) {
               </Link>
             </nav>
           ) : (
-            <p className="mt-5 text-center text-[15px] font-medium">
+            <p className="animate-auth-mode-in mt-5 text-center text-[15px] font-medium">
               이미 계정이 있으신가요?{" "}
               <Link className="font-bold underline underline-offset-2" href="/login">
                 로그인
